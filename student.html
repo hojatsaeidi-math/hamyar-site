@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>همیار دانشجو</title>
+<meta name="claude:search" content="همیار من، اپلیکیشن آموزشی فارسی برای ثبت و تحلیل نمرات و تراز، فیلم آموزشی، کلاس آنلاین، مشاوره کنکور و جزوه. ظاهری علمی با کاغذ شطرنجی و منوی کشویی.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#eef1fc;--card:#fff;--ink:#171c45;--mut:#5a6085;--line:#d3d8f2;--ac:#3d4fc4;--hi:#c25e00;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101433;--card:#1a1f47;--ink:#eceeff;--mut:#a7aed6;--line:#333a73;--ac:#94a2ff;--hi:#ffb04d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101433;--card:#1a1f47;--ink:#eceeff;--mut:#a7aed6;--line:#333a73;--ac:#94a2ff;--hi:#ffb04d;color-scheme:dark}
+*{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0)}
+body{margin:0;font:15px/1.8 Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:var(--bg) var(--math)}
+header{position:sticky;top:env(safe-area-inset-top,0);background:var(--card);border-bottom:2px solid var(--ac);display:flex;gap:12px;align-items:center;padding:8px 14px;z-index:3}
+h1{font-size:20px;margin:0}h2{font-size:17px;margin:0 0 8px}
+main{max-width:720px;margin:auto;padding:12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;max-width:100%}
+input,select,textarea{width:100%;margin-bottom:8px}
+button{cursor:pointer}button.p{background:var(--ac);border-color:var(--ac);color:var(--card);font-weight:600}
+a{color:var(--ac)}small{color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>input,.row>select{flex:1;min-width:110px;width:auto}
+.item{border-top:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}
+nav{position:fixed;bottom:0;inset-inline:0;padding-bottom:env(safe-area-inset-bottom,0);background:var(--card);border-top:1px solid var(--line);display:flex;z-index:3}
+nav button{flex:1;border:0;border-radius:0;font-size:12px;padding:10px 2px}nav .on{color:var(--ac);font-weight:800;box-shadow:inset 0 3px var(--ac)}
+aside{position:fixed;top:0;bottom:0;right:0;width:240px;background:var(--card);padding:calc(16px + env(safe-area-inset-top,0px)) 14px;z-index:5;border-left:2px solid var(--ac);display:none}
+aside.open{display:block}aside button{display:block;width:100%;margin-bottom:8px;text-align:right}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.stats div{border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center}.stats b{display:block;color:var(--hi);font-size:18px}
+svg{width:100%;height:auto;direction:ltr}
+.ic{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;direction:ltr}
+nav .ic{display:block;margin:auto;width:22px;height:22px}
+.hero{background:linear-gradient(135deg,#2b2f8f,#4a5bd6 55%,#0f8f93);color:#fff;border-radius:20px;padding:22px 18px;margin-bottom:14px}.hero h2{font-size:22px;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid button{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 6px;border-radius:20px;font-weight:600}
+.grid span{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;background:var(--c);color:#fff}
+footer{text-align:center;color:var(--mut);opacity:.7;font-size:12px;padding:4px 12px 96px}#splash small{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom,0px));color:#fff;opacity:.6}
+#splash{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;color:#fff;background:var(--math),linear-gradient(160deg,#141846,#31389f 55%,#0f7f86)}
+#splash .ic{width:96px;height:96px;stroke-width:1.2}#splash h2{font-size:34px;margin:0}
+#splash button{background:#fff;color:#10243e;border:0;border-radius:30px;padding:12px 56px;font-weight:800;margin-top:24px}
+.pr{display:none}
+@media print{:root,:root:not([data-theme=light]),:root[data-theme=dark]{--bg:#fff;--card:#fff;--ink:#000;--mut:#444;--line:#ccc;--ac:#0b7a75;--hi:#a35f00;color-scheme:light}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}header,nav,aside,button,form{display:none!important}.pr{display:block}svg{min-width:0!important;max-width:100%!important}section,.item{break-inside:avoid}}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%}@media print{table{font-size:11px}th,td{white-space:normal!important}}th,td{border:1px solid var(--line);padding:4px;text-align:center;white-space:nowrap}td input{width:58px;margin:0;text-align:center}
+.bar{height:12px;background:var(--ac);border-radius:4px;min-width:2px}
+@media print{.np{display:none!important}}
+.qi{display:block;max-width:100%;border-radius:8px;margin:6px 0}
+math{font-size:1.15em;unicode-bidi:isolate}.item,#pv{overflow-x:auto}
+.qi{max-width:100%}
+.msg{font-weight:800;text-align:center;border:0}section.msg.ok{background:#157f3d;color:#fff}section.msg.no{background:#c0392b;color:#fff}
+.msg{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:16px;right:16px;z-index:12;animation:fade .5s 1s forwards}@keyframes fade{to{opacity:0}}
+.pw{display:flex;gap:6px;margin-bottom:8px}.pw input{margin:0}
+</style>
+</head>
+<body>
+<header><h1>همیار دانشجو</h1></header>
+<main id="app"></main>
+<footer>طراحی و تولید: دکتر حجت‌الله سعیدی</footer>
+<nav id="tabs"></nav>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const url=u=>/^https?:\/\//i.test(u||'')?esc(u):'';
+const link=(u,t)=>url(u)?`<a href="${url(u)}" target="_blank" rel="noopener">${t}</a>`:'';
+const fa=(n,d=2)=>(+n).toLocaleString('fa-IR',{maximumFractionDigits:d,useGrouping:false});
+const F=(n,p,t='text')=>`<input name="${n}" type="${t}" placeholder="${p}" aria-label="${p}" ${t=='number'?'step="any"':''}>`;
+const form=(act,h,b)=>`<form data-f="${act}">${h}<button class="p">${b}</button></form>`;
+const box=(t,h)=>`<section><h2>${t}</h2>${h}</section>`;
+const del=(k,i)=>`<button data-del="${k}" data-i="${i}">حذف</button>`;
+const icon=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const icons={home:'M3 11l9-8 9 8M5 10v10h14V10',students:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-8 15-8 16 0',videos:'M3 5h18v14H3zM10 9l5 3-5 3z',classes:'M3 4h18v12H3zM8 21l4-5 4 5',advice:'M12 3a9 9 0 100 18 9 9 0 000-18zM15.5 8.5l-2 5-5 2 2-5z',exam:'M5 3h14v18H5zM8 8l1.5 1.5L12 7M14 9h2M8 15l1.5 1.5L12 14M14 16h2',notes:'M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zM12 6v14'};
+function startTimer(min){clearInterval(timer);if(!min)return;const end=Date.now()+min*60000,tick=()=>{const el=$('#clock');if(!el)return clearInterval(timer);const s=Math.max(0,Math.round((end-Date.now())/1000));el.textContent=`زمان باقی‌مانده: ${fa(Math.floor(s/60))}:${s%60<10?'۰':''}${fa(s%60)}`;if(!s){clearInterval(timer);el.closest('main').querySelector('form[data-f=take]').requestSubmit()}};timer=setInterval(tick,500);tick()}
+function alertBox(m){document.querySelectorAll('.msg').forEach(x=>x.remove());const d=document.createElement('section');d.textContent=m;d.setAttribute('role','status');d.className='msg '+(/شد/.test(m)&&!/نشد|باید/.test(m)?'ok':'no');document.body.append(d);setTimeout(()=>d.remove(),1500)}
+function slotOptions(){
+ const tm=v=>fa(Math.floor(v))+':'+(v%1?'۳۰':'۰۰');let opts='';
+ for(let i=0;i<14;i++){const d=new Date(Date.now()+i*864e5),day=d.toLocaleDateString('fa-IR',{weekday:'long',month:'long',day:'numeric'});let o='';
+  for(const x of HOURS){const t=new Date(d);t.setHours(Math.floor(x),x%1*60,0,0);const s=`${day}، ساعت ${tm(x)} تا ${tm(x+1)}`,free=2-D.appts.filter(a=>a.slot==s).length;if(t>Date.now()&&free>0)o+=`<option value="${s}">${s} (${fa(free)} جای خالی)</option>`}
+  if(o)opts+=`<optgroup label="${day}">${o}</optgroup>`}
+ return opts
+}
+function booking(){
+ const c=D.cfg,opts=slotOptions();
+ return box('رزرو نوبت انتخاب رشته',`<small>هر نوبت یک ساعت، با ظرفیت دو نفر. هزینه: ${esc(c.fee||'تعیین نشده')}</small>`+form('appt',F('name','نام داوطلب')+F('phone','شماره تماس','tel')+`<select name="slot">${opts}</select>`+'','ثبت نهایی نوبت'))
+ +(D.appts.length?box('نوبت‌ها',D.appts.map((a,i)=>`<div class="item">${esc(a.name)}، ${esc(a.slot)}<br>کد پیگیری: ${esc(a.code)} - <b>${a.ok?'تأیید شد':'در انتظار تأیید پرداخت'}</b><br><a href="sms:${TEL}?body=${encodeURIComponent(`نوبت: ${a.name} ${a.phone}، ${a.slot}، کد ${a.code}`)}">ارسال پیامک</a> ${del('appts',i)}</div>`).join('')):'')
+}
+const TEL='+989930244517';
+if(!window.Android)window.Android={print:()=>window.print(),save:()=>{}};
+const SERVER='',HOURS=[8,9,10,11,12,15.5,16.5,17.5,18.5];
+const KEY='hamyar_s',$=s=>document.querySelector(s);
+let S={data:null,appts:[],res:[]};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const D={get appts(){return S.appts},get cfg(){return S.data?.cfg||{}}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alertBox('ذخیره نشد')}};
+const digits=t=>String(t??'').trim().replace(/[۰-۹]/g,x=>x.charCodeAt(0)-1776).replace(/[٠-٩]/g,x=>x.charCodeAt(0)-1632);
+let tab='home',quiz=null,taking=false,paid=false,timer=null,inside=false;
+const tabs={report:'کارنامه',classes:'کلاس',exam:'آزمون',videos:'فیلم',notes:'جزوه',advice:'مشاوره'};icons.report=icons.students;
+const api=(p,b)=>fetch(SERVER+'/api/'+p,{method:'POST',body:JSON.stringify(b)});
+const list=(a,f)=>a.map(f).join('')||'<small>موردی ثبت نشده است.</small>';
+const SYM={alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ε',theta:'θ',lambda:'λ',mu:'μ',pi:'π',rho:'ρ',sigma:'σ',tau:'τ',phi:'φ',omega:'ω',Delta:'Δ',Sigma:'Σ',Omega:'Ω',infty:'∞',partial:'∂',nabla:'∇',pm:'±',times:'×',div:'÷',cdot:'⋅',le:'≤',ge:'≥',ne:'≠',approx:'≈',to:'→',Rightarrow:'⇒',in:'∈',notin:'∉',subset:'⊂',cup:'∪',cap:'∩',emptyset:'∅',forall:'∀',exists:'∃',int:'∫',iint:'∬',oint:'∮',sum:'∑',prod:'∏'};
+function math(src){
+ const k=src.match(/\\[a-zA-Z]+|\\\\|[0-9۰-۹]+(\.[0-9۰-۹]+)?|\s+|./g)||[];let i=0;
+ const skip=()=>{while(k[i]&&!k[i].trim())i++},row=x=>`<mrow>${x}</mrow>`;
+ const seq=end=>{let o='';for(skip();i<k.length&&!end.includes(k[i]);skip())o+=item();return o};
+ const arg=()=>{skip();if(k[i]=='{'){i++;const o=seq(['}']);i++;return row(o)}return i<k.length?atom():row('')};
+ function atom(){const t=k[i++];
+  if(t=='{'){i--;return arg()}
+  if(t[0]=='\\'){const n=t.slice(1);
+   if(n=='frac'){const a=arg();return`<mfrac>${a}${arg()}</mfrac>`}
+   if(n=='sqrt'){skip();if(k[i]=='['){i++;const r=row(seq([']']));i++;return`<mroot>${arg()}${r}</mroot>`}return`<msqrt>${arg()}</msqrt>`}
+   if(n=='vec'||n=='bar')return`<mover>${arg()}<mo>${n=='vec'?'→':'¯'}</mo></mover>`;
+   if(n=='matrix'){skip();i++;let rows='',cells='';while(i<k.length){cells+=`<mtd>${row(seq(['&','\\\\','}']))}</mtd>`;const s=k[i++];if(s=='&')continue;rows+=`<mtr>${cells}</mtr>`;cells='';if(s!='\\\\')break}return row(`<mo>(</mo><mtable>${rows}</mtable><mo>)</mo>`)}
+   if(SYM[n])return/[α-ωΔΣΩ∞∂∅]/.test(SYM[n])?`<mi>${SYM[n]}</mi>`:`<mo>${SYM[n]}</mo>`;
+   return`<mi mathvariant="normal">${esc(n||t)}</mi>`}
+  if(/^[0-9۰-۹]/.test(t))return`<mn>${t}</mn>`;
+  return/\p{L}/u.test(t)?`<mi>${esc(t)}</mi>`:`<mo>${esc(t=='-'?'−':t)}</mo>`}
+ function item(){const big=/^\\(sum|prod|lim)$/.test(k[i]);let b=atom(),sub,sup;
+  for(skip();k[i]=='_'||k[i]=='^';skip()){if(k[i++]=='_')sub=arg();else sup=arg()}
+  if(sub&&sup)return big?`<munderover>${b}${sub}${sup}</munderover>`:`<msubsup>${b}${sub}${sup}</msubsup>`;
+  if(sub)return big?`<munder>${b}${sub}</munder>`:`<msub>${b}${sub}</msub>`;
+  if(sup)return big?`<mover>${b}${sup}</mover>`:`<msup>${b}${sup}</msup>`;return b}
+ let out='';while(i<k.length){out+=seq([]);}
+ return`<math dir="ltr" displaystyle="true">${out}</math>`
+}
+const rich=s=>String(s??'').split('$').map((p,i)=>i%2?math(p):esc(p)).join('');
+const mine=a=>(a||[]).filter(x=>!x.room||(S.data.rids||[]).includes(String(x.room)));
+const essayBox=i=>`<textarea name="t${i}" rows="4" placeholder="پاسخ تشریحی"></textarea><small>یا عکس پاسخ دست‌نویس</small><input type="file" name="e${i}" accept="image/*">`;
+async function collect(z,o){let ok=0,n=0;const c=[],ans=[],essays=[];for(const[i,q]of z.q.entries()){if(q.essay){n+=q.max;c[i]=0;let img='';const f=o['e'+i];if(f&&f.size){try{img=await shrink(f,800,.6)}catch(x){}}essays.push({i,text:o['t'+i]||'',img})}else{n++;ans[i]=o['q'+i]===undefined?null:+o['q'+i];c[i]=o['q'+i]!==undefined&&+o['q'+i]===q.a;ok+=+c[i]}}return{ok,n,c,ans,essays,pending:essays.length>0}}
+const shrink=(file,max,qual)=>new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(file);i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',qual))};i.onerror=no;i.src=u});
+const hash=t=>{let x=2166136261;for(const c of t)x=Math.imul(x^c.charCodeAt(0),16777619);x^=x>>>16;x=Math.imul(x,2246822507);return(x^x>>>13)>>>0};
+const shuffled=z=>z.q.map((q,i)=>[q,i]).sort((a,b)=>hash(S.sid+':'+z.id+':'+a[1])-hash(S.sid+':'+z.id+':'+b[1]));
+async function deliver(res){try{const r=await api('send',{sid:S.sid,pass:S.pass,type:'quiz',item:res.send});if(!r.ok)throw 0;delete res.send;save();render()}catch(x){alertBox('پاسخ‌ها ارسال نشد؛ اتصال اینترنت را بررسی و دوباره ارسال کنید')}}
+const sheet=(items,r)=>r.ans?`<details><summary>پاسخنامه</summary>${items.map(([q,i],k)=>`<div class="item">${fa(k+1)}. ${rich(q.t)}<br>${q.essay?'تشریحی (تصحیح توسط استاد)':`پاسخ: ${r.ans[i]==null?'بدون پاسخ':rich(q.o[r.ans[i]])} ${r.ans[i]===q.a?'✅':'❌'}<br>کلید: ${rich(q.o[q.a])}`}</div>`).join('')}</details>`:'';
+const left=x=>!+x.min?Infinity:((x.fixed&&x.at?x.at:(S.start?.[x.id]||Date.now()))+x.min*60000-Date.now())/60000;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-eye]');if(!b)return;const i=b.previousElementSibling,show=i.type=='password';i.type=show?'text':'password';b.textContent=show?'🙈':'👁'});
+// refresh from the server so graded results and taraz show up without logging in again
+async function refresh(){try{const r=await api('login',{sid:S.sid,pass:S.pass});if(!r.ok)return;S.data=await r.json();save();if(!taking)render()}catch(x){}}
+const V={
+home:()=>`<div class="hero"><h2>سلام ${esc(S.data.name)}</h2>${esc(S.data.rooms.join('، '))}</div><div class="grid">${Object.entries(tabs).map(([k,t],i)=>`<button data-go="${k}"><span style="--c:${['#0b7a75','#2f66c4','#0f8f93','#c0455a','#6a4bb5','#b56a00'][i]}">${icon(icons[k])}</span>${t}</button>`).join('')}</div><p></p>`+box('تغییر رمز',form('newpass','<div class="pw"><input name="p1" type="password" placeholder="رمز جدید (حداقل ۶ نویسه)" aria-label="رمز جدید (حداقل ۶ نویسه)"><button type="button" data-eye aria-label="نمایش رمز">👁</button></div><div class="pw"><input name="p2" type="password" placeholder="تکرار رمز جدید" aria-label="تکرار رمز جدید"><button type="button" data-eye aria-label="نمایش رمز">👁</button></div>','ثبت رمز جدید')),
+report(){const a=S.data.exams;if(!a.length)return box('کارنامه','<small>هنوز نمره‌ای ثبت نشده است.</small>');
+ const av=k=>a.reduce((p,x)=>p+x[k],0)/a.length;
+ const charts=[...new Set(a.map(x=>x.c))].map(c=>{const r=a.filter(x=>x.c==c),X=i=>r.length<2?160:30+i*270/(r.length-1),Y=v=>130-v*6,pl=(k,col)=>`<polyline points="${r.map((x,i)=>X(i)+','+Y(x[k])).join(' ')}" fill="none" stroke="${col}" stroke-width="2"/>`+r.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x[k])}" r="4" fill="${col}"/>`).join('');
+  return box('نمودار پیشرفت - '+esc(c),`<svg viewBox="0 0 320 150" font-size="9" fill="var(--ink)">${[0,5,10,15,20].map(v=>`<path d="M30 ${Y(v)}H300" stroke="var(--line)"/><text x="14" y="${Y(v)+3}">${fa(v)}</text>`).join('')}${pl('m','var(--mut)')}${pl('v','var(--hi)')}${r.map((x,i)=>`<text x="${X(i)}" y="145" text-anchor="middle">${esc(x.e)}</text>`).join('')}</svg><small>نارنجی: شما، خاکستری: میانگین کلاس</small>`+r.map(x=>`<div class="item"><b>${esc(x.e)}: ${fa(x.v)}</b> | رتبه ${fa(x.rank)} از ${fa(x.n)} | تراز ${fa(x.t,0)}<br><small>میانگین کلاس ${fa(x.m)}، بالاترین ${fa(x.max)}</small></div>`).join(''))}).join('');
+ return`<div class="stats"><div>معدل<b>${fa(av('v'))}</b></div><div>میانگین تراز<b>${fa(av('t'),0)}</b></div><div>تعداد آزمون<b>${fa(a.length)}</b></div></div><p></p>`+charts+(S.data.comment?box('نظر استاد',esc(S.data.comment)):'')+(window.Android?'<button class="p" data-pdf>خروجی PDF</button>':'')},
+classes:()=>box('کلاس‌های مجازی',list(mine(S.data.classes),c=>`<div class="item"><b>${esc(c.title)}</b> <small>${esc(c.pf)}، ${esc(c.time)}، ${esc(c.price||'رایگان')}</small><br>${c.locked?`<button class="p" data-buy="class:${esc(c.id??c.title)}">پرداخت ${fa(c.locked)} تومان</button>`:link(c.u,'ورود به کلاس')}</div>`)),
+videos:()=>box('فیلم‌های آموزشی',list(S.data.videos,v=>`<div class="item">${esc(v.title)} ${link(v.u,'تماشا')}</div>`)),
+notes:()=>box('جزوات و منابع',list(mine(S.data.notes),n=>`<div class="item">${esc(n.title)} <small>${esc(n.cat)}</small> ${link(n.u,'دریافت')}</div>`)),
+advice:()=>S.data.fee&&!S.data.apptCredit?box('رزرو نوبت انتخاب رشته',`<p>هزینه: ${fa(S.data.fee)} تومان. بعد از پرداخت، انتخاب روز و ساعت باز می‌شود.</p><button class="p" data-buy="appt:0">پرداخت و رزرو</button>`):booking(),
+exam(){const z=S.data.quizzes.find(x=>x.id==quiz);
+ if(!z)return box('آزمون‌ها',list(mine(S.data.quizzes),x=>{const r=S.res.find(r=>r.id==x.id);return`<div class="item"><b>${esc(x.title)}</b> ${r?`${((g,o)=>o?`<div class="stats"><div>امتیاز<b>${fa(o.ok)} از ${fa(o.n)}</b></div><div>درصد<b>${fa(o.ok/o.n*100,0)}٪</b></div><div>تراز<b>${g?fa(g.t,0):'—'}</b></div></div><small>${g?'تراز بین '+fa(g.count)+' نفر':'تراز بعد از بررسی استاد نمایش داده می‌شود'}</small>`:'<small>در انتظار تصحیح استاد</small>')(S.data.graded?.[x.id],S.data.graded?.[x.id]||(r.pending?null:r))} ${sheet(shuffled(x),r)} ${r.send?`<button data-resend="${x.id}">ارسال دوباره</button>`:''}`:x.at>Date.now()?`<small>شروع: ${esc(x.atText)}</small>`:x.locked?`<button class="p" data-buy="quiz:${x.id}">پرداخت ${fa(x.locked)} تومان</button>`:left(x)<=0?'<small>مهلت آزمون تمام شده است</small>':x.q.length?`<button class="p" data-quiz="${x.id}">شروع</button>`:''} ${x.at>Date.now()?'':link(x.link,'صفحه آزمون')}</div>`}));
+ return box(esc(z.title),'<b id="clock"></b>'+form('take',shuffled(z).map(([q,i],n)=>`<div class="item"><b>${fa(n+1)}. ${rich(q.t)}</b>${q.img?`<img src="${esc(q.img)}" alt="تصویر سؤال" style="max-width:100%;display:block">`:''}${q.essay?essayBox(i):q.o.map((o,j)=>`<label style="display:block"><input type="radio" name="q${i}" value="${j}" style="width:auto"> ${rich(o)}</label>`).join('')}</div>`).join(''),'پایان آزمون'))}
+};
+function render(){
+ if(!inside){$('#tabs').innerHTML='';$('#app').innerHTML=box('ورود دانشجو / دانش‌آموز',form('login','<input name="sid" inputmode="numeric" placeholder="شماره دانشجویی یا دانش‌آموزی"><div class="pw"><input name="pass" type="password" placeholder="رمز ورود" aria-label="رمز ورود"><button type="button" data-eye aria-label="نمایش رمز">👁</button></div>','ورود'));return}
+ $('#app').innerHTML=V[tab]();
+ $('#tabs').innerHTML=['home',...Object.keys(tabs)].map(k=>`<button data-go="${k}" class="${k==tab?'on':''}">${icon(icons[k])}${tabs[k]||'خانه'}</button>`).join('')}
+function back(){if(taking){alertBox('برای خروج «پایان آزمون» را بزنید');return true}if(!inside||tab=='home')return false;tab='home';quiz=null;render();return true}
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-pay]'))paid=true;
+ const b=e.target.closest('button');if(!b||b.closest('form'))return;const d=b.dataset;
+ if('pdf'in d)return Android.print('کارنامه '+S.data.name);
+ else if(d.go){if(taking)return alertBox('اول آزمون را پایان دهید');tab=d.go;if(tab=='exam')refresh()}
+ else if(d.buy){const[kind,ref]=d.buy.split(':');return api('order',{sid:S.sid,pass:S.pass,kind,ref}).then(async r=>{const j=await r.json();r.ok?location.href=j.url:alertBox(j.error)}).catch(()=>alertBox('اتصال برقرار نشد'))}
+ else if(d.resend)return deliver(S.res.find(r=>r.id==d.resend));
+ else if(d.quiz){const z=S.data.quizzes.find(x=>x.id==d.quiz);S.start??={};const t=left(z);if(t<=0||z.at>Date.now())return alertBox('اکنون امکان ورود به آزمون نیست');S.start[z.id]??=Date.now();save();quiz=+d.quiz;taking=true;render();return startTimer(t===Infinity?0:left(z))}
+ else if(d.del){S.appts.splice(+d.i,1);save()}else return;render()});
+document.addEventListener('submit',async e=>{
+ e.preventDefault();const a=e.target.dataset.f,o=Object.fromEntries(new FormData(e.target));
+ if(a=='login'){const sid=digits(o.sid),pass=digits(o.pass);
+  try{const r=await api('login',{sid,pass}),j=await r.json();if(!r.ok)return alertBox(j.error);if(S.sid!==sid){S.res=[];S.appts=[];S.start={}}S.sid=sid;S.pass=pass;S.data=j}
+  catch(x){if(!S.data||S.sid!==sid||S.pass!==pass)return alertBox('اتصال به سرور برقرار نشد')}
+  inside=true;save();try{sessionStorage.in=1}catch(x){}}
+ if(a=='newpass'){const n=digits(o.p1);if(n.length<6||n!==digits(o.p2))return alertBox('رمز حداقل ۶ نویسه و تکرار آن یکسان باشد');try{const r=await api('password',{sid:S.sid,pass:S.pass,new:n});if(!r.ok)return alertBox((await r.json()).error)}catch(x){return alertBox('اتصال به سرور برقرار نشد')}S.pass=n;save();render();return alertBox('رمز تغییر کرد')}
+ if(a=='take'){const z=S.data.quizzes.find(x=>x.id==quiz);clearInterval(timer);const r=await collect(z,o),res={id:z.id,ans:r.ans,ok:r.ok,n:r.n,pending:r.pending,send:{quiz:z.id,name:S.data.name,...r}};S.res.push(res);taking=false;quiz=null;save();render();return deliver(res)}
+ if(a=='appt'){if(!o.name.trim()||!o.phone.trim()||!o.slot)return alertBox('نام، تماس و نوبت را کامل کنید');o.code='آنلاین';try{const r=await api('send',{sid:S.sid,pass:S.pass,type:'appt',item:o});if(!r.ok)return alertBox((await r.json()).error)}catch(x){return alertBox('اتصال به سرور برقرار نشد')}S.appts.push(o);await refresh();paid=false;save()}
+ render()});
+const M=[['∫₀^∞ e^(-x²) dx = √π/2',20,40,17],["y'' + p(x)y' + q(x)y = 0",150,95,15],['π',300,60,64],['∑ 1/n² = π²/6',30,150,18],['e^(iπ) + 1 = 0',200,180,19],['∂u/∂t = α ∇²u',40,250,18],['∞',310,250,48],['lim (1+1/n)ⁿ = e',170,300,15],['dy/dx = ky',250,345,16],['√',120,210,40],['Δ',20,340,36]];
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="380" height="370" fill="#6677e0" fill-opacity=".2" font-family="serif" direction="ltr">${M.map(([t,x,y,s])=>`<text x="${x}" y="${y}" font-size="${s}">${t}</text>`).join('')}</svg>`;
+document.documentElement.style.setProperty('--math',`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+document.addEventListener('change',async e=>{
+ const i=e.target;if(i.id!='xl'||!i.files[0])return;
+ try{const k=(await readNames(i.files[0])).reduce((p,l)=>p+addMember(l),0);save();render();alertBox(fa(k)+' نام اضافه شد')}catch(x){alertBox('فایل خوانده نشد؛ فایل xlsx یا csv انتخاب کنید')}
+});
+try{if(sessionStorage.in&&S.data){inside=true;refresh()}}catch(x){}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>همیار من</title>
+<meta name="claude:search" content="همیار من، اپلیکیشن آموزشی فارسی برای ثبت و تحلیل نمرات و تراز، فیلم آموزشی، کلاس آنلاین، مشاوره کنکور و جزوه. ظاهری علمی با کاغذ شطرنجی و منوی کشویی.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#eef1fc;--card:#fff;--ink:#171c45;--mut:#5a6085;--line:#d3d8f2;--ac:#3d4fc4;--hi:#c25e00;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101433;--card:#1a1f47;--ink:#eceeff;--mut:#a7aed6;--line:#333a73;--ac:#94a2ff;--hi:#ffb04d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101433;--card:#1a1f47;--ink:#eceeff;--mut:#a7aed6;--line:#333a73;--ac:#94a2ff;--hi:#ffb04d;color-scheme:dark}
+*{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0)}
+body{margin:0;font:15px/1.8 Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:var(--bg) var(--math)}
+header{position:sticky;top:env(safe-area-inset-top,0);background:var(--card);border-bottom:2px solid var(--ac);display:flex;gap:12px;align-items:center;padding:8px 14px;z-index:3}
+h1{font-size:20px;margin:0}h2{font-size:17px;margin:0 0 8px}
+main{max-width:720px;margin:auto;padding:12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;max-width:100%}
+input,select,textarea{width:100%;margin-bottom:8px}
+button{cursor:pointer}button.p{background:var(--ac);border-color:var(--ac);color:var(--card);font-weight:600}
+a{color:var(--ac)}small{color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>input,.row>select{flex:1;min-width:110px;width:auto}
+.item{border-top:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}
+nav{position:fixed;bottom:0;inset-inline:0;padding-bottom:env(safe-area-inset-bottom,0);background:var(--card);border-top:1px solid var(--line);display:flex;z-index:3}
+nav button{flex:1;border:0;border-radius:0;font-size:12px;padding:10px 2px}nav .on{color:var(--ac);font-weight:800;box-shadow:inset 0 3px var(--ac)}
+aside{position:fixed;top:0;bottom:0;right:0;width:240px;background:var(--card);padding:calc(16px + env(safe-area-inset-top,0px)) 14px;z-index:5;border-left:2px solid var(--ac);display:none}
+aside.open{display:block}aside button{display:block;width:100%;margin-bottom:8px;text-align:right}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.stats div{border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center}.stats b{display:block;color:var(--hi);font-size:18px}
+svg{width:100%;height:auto;direction:ltr}
+.ic{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;direction:ltr}
+nav .ic{display:block;margin:auto;width:22px;height:22px}
+.hero{background:linear-gradient(135deg,#2b2f8f,#4a5bd6 55%,#0f8f93);color:#fff;border-radius:20px;padding:22px 18px;margin-bottom:14px}.hero h2{font-size:22px;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid button{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 6px;border-radius:20px;font-weight:600}
+.grid span{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;background:var(--c);color:#fff}
+footer{text-align:center;color:var(--mut);opacity:.7;font-size:12px;padding:4px 12px 96px}#splash small{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom,0px));color:#fff;opacity:.6}
+#splash{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;color:#fff;background:var(--math),linear-gradient(160deg,#141846,#31389f 55%,#0f7f86)}
+#splash .ic{width:96px;height:96px;stroke-width:1.2}#splash h2{font-size:34px;margin:0}
+#splash button{background:#fff;color:#10243e;border:0;border-radius:30px;padding:12px 56px;font-weight:800;margin-top:24px}
+.pr{display:none}
+@media print{:root,:root:not([data-theme=light]),:root[data-theme=dark]{--bg:#fff;--card:#fff;--ink:#000;--mut:#444;--line:#ccc;--ac:#0b7a75;--hi:#a35f00;color-scheme:light}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}header,nav,aside,button,form{display:none!important}.pr{display:block}svg{min-width:0!important;max-width:100%!important}section,.item{break-inside:avoid}}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%}@media print{table{font-size:11px}th,td{white-space:normal!important}}th,td{border:1px solid var(--line);padding:4px;text-align:center;white-space:nowrap}td input{width:58px;margin:0;text-align:center}
+.bar{height:12px;background:var(--ac);border-radius:4px;min-width:2px}
+@media print{.np{display:none!important}}
+.qi{display:block;max-width:100%;border-radius:8px;margin:6px 0}
+math{font-size:1.15em;unicode-bidi:isolate}.item,#pv{overflow-x:auto}
+.msg{font-weight:800;text-align:center;border:0}section.msg.ok{background:#157f3d;color:#fff}section.msg.no{background:#c0392b;color:#fff}
+.msg{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:16px;right:16px;z-index:12;animation:fade .5s 1s forwards}@keyframes fade{to{opacity:0}}
+</style>
+</head>
+<body>
+<div id="splash"><svg class="ic" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3 3 9 3 12 0v-5.5M22 9v6"/></svg><h2>همیار من</h2><p>همراه درس، کلاس و کنکور</p><button id="enter">ورود</button><small>طراحی و تولید: دکتر حجت‌الله سعیدی</small></div>
+<header><button id="mb" aria-label="منو">☰</button><h1>همیار من</h1></header>
+<aside id="menu"></aside>
+<main id="app"></main>
+<footer>طراحی و تولید: دکتر حجت‌الله سعیدی</footer>
+<nav id="tabs"></nav>
+<script>
+const KEY='daneshyar',$=s=>document.querySelector(s);
+let D={appts:[],quizzes:[],rooms:[],students:[],videos:[],classes:[],regs:[],choices:[],notes:[],reqs:[],cfg:{}};
+try{Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+function migrate(){const old=D.students.filter(s=>!s.cls);if(!old.length)return;let r=D.rooms.find(x=>x.name=='کلاس عمومی');if(!r)D.rooms.push(r={id:1,name:'کلاس عمومی',cols:['آزمون ۱']});old.forEach(s=>s.cls=r.id)}
+migrate();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){alertBox('ذخیره نشد؛ حافظه مرورگر در دسترس نیست')}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const url=u=>/^https?:\/\//i.test(u||'')?esc(u):'';
+const link=(u,t)=>url(u)?`<a href="${url(u)}" target="_blank" rel="noopener">${t}</a>`:'';
+const fa=(n,d=2)=>(+n).toLocaleString('fa-IR',{maximumFractionDigits:d,useGrouping:false});
+const F=(n,p,t='text')=>`<input name="${n}" type="${t}" placeholder="${p}" aria-label="${p}" ${t=='number'?'step="any"':''}>`;
+const S=(n,a)=>`<select name="${n}">${a.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`;
+const form=(act,h,b)=>`<form data-f="${act}">${h}<button class="p">${b}</button></form>`;
+const box=(t,h)=>`<section><h2>${t}</h2>${h}</section>`;
+const del=(k,i)=>`<button data-del="${k}" data-i="${i}">حذف</button>`;
+function alertBox(m){document.querySelectorAll('.msg').forEach(x=>x.remove());const d=document.createElement('section');d.textContent=m;d.setAttribute('role','status');d.className='msg '+(/شد/.test(m)&&!/نشد|باید/.test(m)?'ok':'no');document.body.append(d);setTimeout(()=>d.remove(),1500)}
+let quiz=null,taking=false,room=null,exam=null,tab='home',sel=null,free=true;
+const icon=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const icons={home:'M3 11l9-8 9 8M5 10v10h14V10',students:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-8 15-8 16 0',videos:'M3 5h18v14H3zM10 9l5 3-5 3z',classes:'M3 4h18v12H3zM8 21l4-5 4 5',advice:'M12 3a9 9 0 100 18 9 9 0 000-18zM15.5 8.5l-2 5-5 2 2-5z',exam:'M5 3h14v18H5zM8 8l1.5 1.5L12 7M14 9h2M8 15l1.5 1.5L12 14M14 16h2',notes:'M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zM12 6v14'};
+const tabs={students:'کلاس‌ها',videos:'فیلم‌ها',classes:'کلاس آنلاین',advice:'مشاوره',notes:'جزوات',exam:'آزمون'};
+
+function stats(sub,ex){
+ const a=D.students.flatMap(s=>s.scores.filter(x=>x.s==sub&&x.e==ex).map(x=>x.v)).sort((a,b)=>a-b),n=a.length;
+ const m=a.reduce((p,c)=>p+c,0)/n,sd=Math.sqrt(a.reduce((p,c)=>p+(c-m)**2,0)/n);
+ return{n,m,sd,med:(a[(n-1)>>1]+a[n>>1])/2,min:a[0],max:a[n-1]}
+}
+function analysis(st){
+ if(!st.scores.length)return'<small>برای دیدن تحلیل، اولین نمره را ثبت کنید.</small>';
+ const r=st.scores.map(x=>{const c=stats(x.s,x.e),z=c.sd?(x.v-c.m)/c.sd:0;return{...x,...c,z,t:5000+1000*z}});
+ const avg=k=>r.reduce((p,c)=>p+c[k],0)/r.length;
+ const W=Math.max(320,r.length*56),y=v=>140-v/20*120;
+ const bars=r.map((x,i)=>`<rect x="${i*56+8}" y="${y(x.v)}" width="20" height="${140-y(x.v)}" fill="var(--ac)"/><rect x="${i*56+30}" y="${y(x.m)}" width="14" height="${140-y(x.m)}" fill="var(--line)"/><text x="${i*56+26}" y="156" text-anchor="middle" font-size="9" fill="var(--ink)">${esc(x.s.slice(0,9))}</text><text x="${i*56+18}" y="${y(x.v)-4}" text-anchor="middle" font-size="10" fill="var(--ink)">${fa(x.v)}</text>`).join('');
+ const curve=Array.from({length:61},(_,i)=>{const z=i/10-3;return`${i*5+10},${100-85*Math.exp(-z*z/2)}`}).join(' ');
+ const zx=(Math.max(-3,Math.min(3,avg('z')))+3)*50+10;
+ return`<div class="stats"><div>معدل<b>${fa(avg('v'))}</b></div><div>میانگین تراز<b>${fa(avg('t'),0)}</b></div><div>Z میانگین<b><bdi>${fa(avg('z'))}</bdi></b></div></div>
+ <p><small>نمره دانشجو (رنگی) در برابر میانگین کلاس (کم‌رنگ)</small></p><div style="overflow-x:auto;direction:ltr"><svg viewBox="0 0 ${W} 162" style="min-width:${W}px;max-width:${W*1.5}px">${bars}</svg></div>
+ <p><small>جایگاه روی منحنی توزیع نرمال</small></p><svg viewBox="0 0 320 110"><polyline points="${curve}" fill="none" stroke="var(--ac)" stroke-width="2"/><path d="M10 100H310" stroke="var(--line)"/><path d="M${zx} 8V100" stroke="var(--hi)" stroke-width="3"/></svg>
+ ${r.map((x,i)=>`<div class="item"><b>${esc(x.s)}</b> (${esc(x.e)}): ${fa(x.v)} | تراز ${fa(x.t,0)} <button data-ds="${i}">حذف</button><br><small>کلاس: ${fa(x.n)} نفر، میانگین ${fa(x.m)}، میانه ${fa(x.med)}، انحراف معیار ${fa(x.sd)}، کمترین ${fa(x.min)}، بیشترین ${fa(x.max)}</small></div>`).join('')}
+ <small>تراز تقریبی است: ۵۰۰۰ + ۱۰۰۰ × Z نسبت به همین کلاس، و با تراز سازمان سنجش فرق دارد.</small>`
+}
+function smart(st){
+ if(!st.scores.length)return'';
+ const by={};st.scores.forEach(x=>{const c=stats(x.s,x.e);(by[x.s]??=[]).push({v:x.v,n:c.n,z:c.sd?(x.v-c.m)/c.sd:0})});
+ const strong=[],weak=[],up=[],down=[],join=a=>a.map(esc).join('، ');let sum=0,cnt=0,solo=false;
+ for(const[k,a]of Object.entries(by)){const v=a.reduce((p,c)=>p+c.v,0)/a.length,z=a.reduce((p,c)=>p+c.z,0)/a.length,d=a[a.length-1].v-a[0].v;
+  sum+=v*a.length;cnt+=a.length;if(a.some(x=>x.n<2))solo=true;
+  if(v<12||z<-0.5)weak.push(k);else if(v>=17||z>0.5)strong.push(k);
+  if(d>=1)up.push(k);if(d<=-1)down.push(k)}
+ const m=sum/cnt,l=[`سطح کلی: <b>${m>=17?'عالی':m>=14?'خوب':m>=12?'متوسط':'نیازمند تلاش جدی'}</b> (معدل ${fa(m)})`];
+ if(strong.length)l.push('نقاط قوت: '+join(strong));
+ if(weak.length)l.push('نیازمند تقویت: '+join(weak)+'. پیشنهاد: هر هفته مرور مفاهیم پایه، حل تمرین و رفع اشکال.');
+ if(up.length)l.push('روند رو به رشد: '+join(up));
+ if(down.length)l.push('افت نمره: '+join(down)+'. علت افت بررسی و درس‌های اخیر مرور شود.');
+ if(!weak.length&&!down.length)l.push('پیشنهاد: برنامه فعلی ادامه یابد و تست‌های دشوارتر تمرین شود.');
+ if(solo)l.push('برای بعضی آزمون‌ها فقط یک نمره ثبت شده و مقایسه با کلاس ممکن نیست.');
+ return box('تحلیل هوشمند',l.map(t=>`<div class="item">${t}</div>`).join('')+(window.Android?'<button class="p" data-pdf>خروجی PDF</button>':''))
+}
+function report(r){
+ const c=r.cols[exam];if(c===undefined)return'';
+ const a=D.students.filter(s=>s.cls==r.id).map(s=>({name:s.name,v:s.scores.find(x=>x.s==r.name&&x.e==c)?.v})).filter(x=>x.v!==undefined).sort((x,y)=>y.v-x.v);
+ if(!a.length)return box('تحلیل آزمون','<small>برای این ستون نمره‌ای ثبت نشده است.</small>');
+ const t=stats(r.name,c),line=(n,w,txt)=>`<div class="item"><div class="row"><span>${n}</span><small>${txt}</small></div><div class="bar" style="width:${w}%"></div></div>`;
+ const bins=[['۰ تا ۵',0,5],['۵ تا ۱۰',5,10],['۱۰ تا ۱۵',10,15],['۱۵ تا ۲۰',15,21]].map(([n,l,u])=>{const k=a.filter(x=>x.v>=l&&x.v<u).length;return line(n,k/a.length*100,fa(k)+' نفر')}).join('');
+ return box(`تحلیل ${esc(c)} - ${esc(r.name)}`,`<div class="stats">${[['تعداد',t.n],['میانگین',t.m],['میانه',t.med],['بالاترین',t.max],['کمترین',t.min],['انحراف معیار',t.sd],['واریانس',t.sd**2],['درصد قبولی',a.filter(x=>x.v>=10).length/a.length*100]].map(([n,v])=>`<div>${n}<b>${fa(v)}</b></div>`).join('')}</div>`)
+  +box('توزیع نمرات',bins)+plots(a.map(x=>x.v),r.cols.map((n,j)=>({n,cur:j===exam,v:D.students.filter(s=>s.cls==r.id).flatMap(s=>s.scores.filter(x=>x.s==r.name&&x.e==n).map(x=>x.v))})))+box('نمودار و رتبه‌بندی',a.map(x=>line(`${fa(a.findIndex(y=>y.v==x.v)+1)}. ${esc(x.name)}`,x.v*5,`نمره ${fa(x.v)} | تراز ${fa(5000+(t.sd?1000*(x.v-t.m)/t.sd:0),0)}`)).join(''))
+  +(window.Android?'<button class="p" data-pdf>خروجی PDF</button>':'')
+}
+const pic=q=>q.img?`<img class="qi" src="${esc(q.img)}" alt="تصویر سؤال">`:'';
+const shrink=(file,max=900,qual=.75)=>new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(file);i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',qual))};i.onerror=no;i.src=u});
+const inv=p=>{const t=Math.sqrt(-2*Math.log(Math.min(p,1-p))),z=t-(2.515517+.802853*t+.010328*t*t)/(1+1.432788*t+.189269*t*t+.001308*t**3);return p<.5?-z:z};
+const mean=a=>a.reduce((p,c)=>p+c,0)/a.length,vari=a=>{const m=mean(a);return mean(a.map(x=>(x-m)**2))},quant=(a,p)=>{const i=(a.length-1)*p,l=Math.floor(i);return a[l]+((a[l+1]??a[l])-a[l])*(i-l)};
+function plots(vals,groups){
+ const a=[...vals].sort((x,y)=>x-y),n=a.length;if(n<3)return box('نمودارهای توزیع','<small>حداقل سه نمره لازم است.</small>');
+ const m=mean(a),sd=Math.sqrt(vari(a)),med=quant(a,.5),X=v=>30+v*14,pc=v=>fa(v,0)+'٪';
+ const svg=c=>`<svg viewBox="0 0 320 180" font-size="10" fill="var(--ink)">${c}</svg>`,ln=(x,y,u,v,c='var(--line)')=>`<path d="M${x} ${y}L${u} ${v}" stroke="${c}"/>`,tx=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle">${t}</text>`,dot=(x,y,c='var(--ac)')=>`<circle cx="${x}" cy="${y}" r="3.5" fill="${c}"/>`;
+ const axis=ln(30,160,310,160)+[0,5,10,15,20].map(v=>tx(X(v),173,fa(v))).join('');
+ const bw=Math.max(.6,1.06*sd*n**-.2),d=Array.from({length:81},(_,i)=>a.reduce((s,x)=>s+Math.exp(-((((i/4)-x)/bw)**2)/2),0)),mx=Math.max(...d);
+ const rain=svg(`<polygon points="30,80 ${d.map((v,i)=>X(i/4)+','+(80-v/mx*65)).join(' ')} 310,80" fill="var(--ac)" opacity=".4"/>`+ln(X(a[0]),95,X(a[n-1]),95,'var(--ink)')+`<rect x="${X(quant(a,.25))}" y="87" width="${(quant(a,.75)-quant(a,.25))*14}" height="16" fill="var(--card)" stroke="var(--ink)"/>`+ln(X(med),87,X(med),103,'var(--hi)')+a.map((v,i)=>dot(X(v),118+(i*13)%32)).join('')+axis);
+ let path=`M30 160`;a.forEach((v,i)=>path+=`H${X(v)}V${160-(i+1)/n*140}`);
+ const ecdf=svg(`<path d="${path}H310" fill="none" stroke="var(--ac)" stroke-width="2"/>`+ln(X(10),20,X(10),160,'var(--hi)')+tx(16,24,'۱')+tx(16,160,'۰')+axis);
+ const q=a.map((_,i)=>inv((i+.5)/n)),Q=z=>170+z*55,Y=v=>160-v*7;
+ const qm=mean(q),r=sd?mean(q.map((z,i)=>(z-qm)*(a[i]-m)))/Math.sqrt(vari(q)*vari(a)):0;
+ const qq=svg(ln(30,160,310,160)+ln(30,10,30,160)+ln(Q(-2),Y(Math.max(0,m-2*sd)),Q(2),Y(Math.min(20,m+2*sd)),'var(--hi)')+a.map((v,i)=>dot(Q(q[i]),Y(v))).join('')+tx(170,175,'چندک نرمال')+tx(16,20,'۲۰'));
+ const g=groups.filter(x=>x.v.length).map(x=>({...x,m:mean(x.v),s:vari(x.v)})),ms=Math.max(1,...g.map(x=>x.s));
+ const top=Math.ceil(Math.max(4,...g.map(x=>x.s))*1.25),my=v=>155-v/top*135,mx2=v=>40+v*13;
+ const grid=[0,.25,.5,.75,1].map(k=>ln(40,my(k*top),300,my(k*top))+tx(22,my(k*top)+3,fa(k*top,1))).join('')+[0,5,10,15,20].map(v=>ln(mx2(v),20,mx2(v),155)+tx(mx2(v),168,fa(v))).join('');
+ const mv=svg(grid+tx(32,11,'واریانس')+tx(170,179,'میانگین')+g.map((x,i)=>`<circle cx="${mx2(x.m)}" cy="${my(x.s)}" r="9" fill="${x.cur?'var(--hi)':'var(--ac)'}"/><text x="${mx2(x.m)}" y="${my(x.s)+3.5}" text-anchor="middle" style="fill:var(--card);font-weight:800">${fa(i+1)}</text>`).join(''))
+  +g.map((x,i)=>`<div class="item">${fa(i+1)}. ${esc(x.n)}: میانگین ${fa(x.m)}، واریانس ${fa(x.s)}</div>`).join('');
+ const av=mean(g.map(x=>x.s)),am=mean(g.map(x=>x.m));
+ const card=(t,s,i)=>box(t,s+`<p><b>تفسیر:</b> ${i}</p>`);
+ return card('نمودار ابر بارانی (Raincloud)',rain,`میانگین ${fa(m)} و میانه ${fa(med)} است؛ ${m-med>.5?'چولگی به راست: بیشتر نمرات پایین‌تر از میانگین‌اند.':med-m>.5?'چولگی به چپ: چند نمره پایین میانگین را کاهش داده است.':'توزیع تقریباً متقارن است.'} نیمه میانی نمرات بین ${fa(quant(a,.25))} و ${fa(quant(a,.75))} قرار دارد.`)
+ +card('نمودار توزیع تجمعی تجربی (ECDF)',ecdf,`${pc(a.filter(x=>x<10).length/n*100)} نمرات زیر ۱۰ و ${pc(a.filter(x=>x>=15).length/n*100)} نمرات ۱۵ و بالاتر است.`)
+ +card('نمودار چندک-چندک (Q-Q)',qq,!sd?'همه نمرات برابرند و بررسی نرمال بودن معنا ندارد.':`همبستگی نقاط با توزیع نرمال ${fa(r)} است؛ ${r>=.97?'داده‌ها تقریباً نرمال به نظر می‌رسند.':r>=.92?'انحراف ملایمی از نرمال دیده می‌شود.':'انحراف از نرمال محسوس است.'}${n<20?' به دلیل تعداد کم، با احتیاط تفسیر شود.':''}`)
+ +card('نمودار میانگین-واریانس',mv,g.length<2?`واریانس ${fa(vari(a))} است. برای مقایسه حداقل دو آزمون لازم است.`:`نقطه نارنجی آزمون فعلی است: میانگین آن ${m>=am?'بالاتر از':'پایین‌تر از'} متوسط آزمون‌ها و پراکندگی آن ${vari(a)>av?'بیشتر (سطح کلاس ناهمگن‌تر)':'کمتر یا برابر (سطح کلاس همگن‌تر)'} است.`)
+}
+function quizReport(z){
+ const done=z.res.filter(r=>!r.pending);if(!done.length)return'';const v=done.map(r=>r.ok/r.n*20),s=[...v].sort((a,b)=>a-b);
+ return box('تحلیل آزمون '+esc(z.title),`<div class="stats">${[['تعداد',v.length],['میانگین',mean(v)],['میانه',quant(s,.5)],['بالاترین',s.at(-1)],['کمترین',s[0]],['انحراف معیار',Math.sqrt(vari(v))]].map(([n,x])=>`<div>${n}<b>${fa(x)}</b></div>`).join('')}</div>`)
+ +box('درصد موفقیت در هر سؤال',z.q.map((q,i)=>{const d=done.filter(r=>r.c&&r.c.length==z.q.length);const k=d.length?d.reduce((p,r)=>p+(+r.c[i]),0)/d.length*100:0;return`<div class="item">سؤال ${fa(i+1)}: ${fa(k,0)}٪<div class="bar" style="width:${k}%"></div></div>`}).join(''))
+ +plots(v,D.quizzes.map(x=>({n:x.title.slice(0,8),v:x.res.filter(r=>!r.pending).map(r=>r.ok/r.n*20),cur:x.id==z.id})))+(window.Android?'<button class="p" data-pdf>خروجی PDF</button>':'')
+}
+async function readNames(f){
+ const buf=await f.arrayBuffer(),u=new Uint8Array(buf),dv=new DataView(buf);let rows;
+ if(u[0]==80&&u[1]==75){
+  let e=u.length-22;while(dv.getUint32(e,true)!=0x06054b50)e--;
+  let o=dv.getUint32(e+16,true);const files={};
+  for(let i=0;i<dv.getUint16(e+10,true);i++){const nl=dv.getUint16(o+28,true),lo=dv.getUint32(o+42,true),st=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);
+   files[new TextDecoder().decode(u.subarray(o+46,o+46+nl))]={m:dv.getUint16(o+10,true),d:u.subarray(st,st+dv.getUint32(o+20,true))};o+=46+nl+dv.getUint16(o+30,true)+dv.getUint16(o+32,true)}
+  const xml=async k=>{const x=files[k];if(!x)return null;const t=await new Response(x.m?new Blob([x.d]).stream().pipeThrough(new DecompressionStream('deflate-raw')):x.d).text();return new DOMParser().parseFromString(t,'application/xml')};
+  const tags=(n,t)=>[...n.getElementsByTagName(t)],ss=await xml('xl/sharedStrings.xml'),sh=ss?tags(ss,'si').map(s=>tags(s,'t').map(t=>t.textContent).join('')):[];
+  const w=await xml(Object.keys(files).filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort()[0]);
+  rows=tags(w,'row').map(r=>tags(r,'c').map(c=>{const t=c.getAttribute('t');return t=='s'?sh[+c.textContent]:t=='inlineStr'||t=='str'?c.textContent:c.getElementsByTagName('v')[0]?.textContent||''}))
+ }else rows=new TextDecoder().decode(u).split(/\r?\n/).map(l=>l.split(/[,;\t]/));
+ return rows.map((r,i)=>{const c=r.map(x=>String(x||'').trim()).filter(Boolean),num=c.find(x=>/^[\d۰-۹]{4,}$/.test(x));let n=c.filter(x=>!/^[\d۰-۹.]+$/.test(x)).join(' ');if(n&&num)n+=','+num;return i==0&&/نام|name|ردیف/i.test(n)?'':n}).filter(Boolean)
+}
+function slotOptions(){
+ const tm=v=>fa(Math.floor(v))+':'+(v%1?'۳۰':'۰۰');let opts='';
+ for(let i=0;i<14;i++){const d=new Date(Date.now()+i*864e5),day=d.toLocaleDateString('fa-IR',{weekday:'long',month:'long',day:'numeric'});let o='';
+  for(const x of HOURS){const t=new Date(d);t.setHours(Math.floor(x),x%1*60,0,0);const s=`${day}، ساعت ${tm(x)} تا ${tm(x+1)}`,free=2-D.appts.filter(a=>a.slot==s).length;if(t>Date.now()&&free>0)o+=`<option value="${s}">${s} (${fa(free)} جای خالی)</option>`}
+  if(o)opts+=`<optgroup label="${day}">${o}</optgroup>`}
+ return opts
+}
+function booking(){
+ const c=D.cfg,opts=slotOptions();
+ return box('رزرو نوبت انتخاب رشته',`<small>هر نوبت یک ساعت، با ظرفیت دو نفر. هزینه: ${esc(c.fee||'تعیین نشده')}</small>`+form('appt',F('name','نام داوطلب')+F('phone','شماره تماس','tel')+`<select name="slot">${opts}</select>`+(url(c.pay)?`<p><a data-pay href="${url(c.pay)}" target="_blank" rel="noopener">۱. پرداخت در درگاه بانکی</a></p>`+F('code','۲. کد پیگیری پرداخت'):'<p><small>درگاه پرداخت هنوز تنظیم نشده و ثبت نوبت ممکن نیست.</small></p>'),'ثبت نهایی نوبت'))
+ +(D.appts.length?box('نوبت‌ها',D.appts.map((a,i)=>`<div class="item">${esc(a.name)}، ${esc(a.slot)}<br>کد پیگیری: ${esc(a.code)} - <b>${a.ok?'تأیید شد':'در انتظار تأیید پرداخت'}</b><br>${TEL?`<a href="sms:${TEL}?body=${encodeURIComponent(`نوبت: ${a.name} ${a.phone}، ${a.slot}، کد ${a.code}`)}">ارسال به مشاور با پیامک</a> `:''}${a.ok?'':`<button data-ok="${i}">تأیید مدیر</button>`} ${del('appts',i)}</div>`).join('')):'')
+}
+const SERVER='';
+if(!window.Android)window.Android={print:()=>window.print(),save:()=>{}};
+
+const TEL='+989930244517',HOURS=[8,9,10,11,12,15.5,16.5,17.5,18.5];
+let paid=false,timer=null;
+function startTimer(min){clearInterval(timer);if(!min)return;const end=Date.now()+min*60000,tick=()=>{const el=$('#clock');if(!el)return clearInterval(timer);const s=Math.max(0,Math.round((end-Date.now())/1000));el.textContent=`زمان باقی‌مانده: ${fa(Math.floor(s/60))}:${s%60<10?'۰':''}${fa(s%60)}`;if(!s){clearInterval(timer);el.closest('main').querySelector('form[data-f=take]').requestSubmit()}};timer=setInterval(tick,500);tick()}
+function back(){const m=$('#menu');if($('#splash'))return false;if(m.classList.contains('open'))m.classList.remove('open');else if(taking){alertBox('آزمون در حال اجراست؛ برای خروج «پایان آزمون» را بزنید');return true}else if(sel!==null)sel=null;else if(room!==null)room=null;else if(quiz!==null)quiz=null;else if(tab!='home')tab='home';else return false;render();return true}
+const digits=t=>String(t??'').trim().replace(/[۰-۹]/g,x=>x.charCodeAt(0)-1776).replace(/[٠-٩]/g,x=>x.charCodeAt(0)-1632);
+function addMember(line){const m=line.trim().match(/^(.*?)[\s,،;\t]+([0-9۰-۹٠-٩]{4,})$/),name=m?m[1].trim():line.trim(),sid=m?digits(m[2]):'';if(!name)return 0;const o=D.students.find(s=>s.cls==room&&s.name==name);if(o){if(sid)o.sid=sid;return 0}D.students.push({name,sid,cls:room,scores:[],comment:''});return 1}
+function pack(st){
+ const mine=D.students.filter(s=>s.sid==st.sid),exams=[];
+ for(const s of mine){const r=D.rooms.find(x=>x.id==s.cls);for(const x of s.scores){const c=stats(x.s,x.e),all=D.students.flatMap(y=>y.scores.filter(q=>q.s==x.s&&q.e==x.e).map(q=>q.v));exams.push({c:x.s,e:x.e,o:r?r.cols.indexOf(x.e):0,v:x.v,n:c.n,m:c.m,max:c.max,rank:1+all.filter(v=>v>x.v).length,t:5000+(c.sd?1000*(x.v-c.m)/c.sd:0)})}}
+ exams.sort((a,b)=>a.o-b.o);
+ const graded={};D.quizzes.forEach(z=>z.res.forEach(r=>{if(r.sid==st.sid&&!r.pending){const p=z.res.filter(x=>!x.pending).map(x=>x.ok/x.n),m=mean(p),sd=Math.sqrt(vari(p));graded[z.id]={ok:r.ok,n:r.n,t:5000+(sd?1000*(r.ok/r.n-m)/sd:0),count:p.length}}}));
+ return JSON.stringify({graded,app:'hamyar',sid:st.sid,name:st.name,comment:mine.map(s=>s.comment).filter(Boolean).join('\n'),rooms:mine.map(s=>D.rooms.find(r=>r.id==s.cls)?.name),exams,classes:D.classes,quizzes:D.quizzes.map(({res,...q})=>q),rids:mine.map(s=>String(s.cls)),videos:D.videos.filter(v=>v.u&&(v.free||st.vip)&&(!v.room||mine.some(s=>s.cls==v.room))),notes:D.notes,cfg:{pay:D.cfg.pay,fee:D.cfg.fee}})
+}
+async function sync(){
+ if(!D.cfg.key)return alertBox('کلید استاد را در تنظیمات وارد کنید');
+ const students={};let common={};
+ for(const s of D.students){if(!s.sid||students[s.sid])continue;const same=D.students.filter(x=>x.sid==s.sid);let pass=same.map(x=>x.pass).find(x=>x&&x.length>=6);if(!pass)pass=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);same.forEach(x=>x.pass=pass);
+  const {classes,quizzes,notes,...data}=JSON.parse(pack(s));common={classes,quizzes,notes,cfg:{fee:D.cfg.fee}};data.vip=!!s.vip;students[s.sid]={pass,data}}
+ save();
+ try{const r=await fetch(SERVER+'/api/sync',{method:'POST',body:JSON.stringify({key:D.cfg.key,students,common})}),j=await r.json();if(!r.ok)return alertBox(j.error);
+  D.seen??=[];const again=j.inbox.some(x=>x.type=='quiz'&&!D.seen.includes(x.id));for(const x of j.inbox){if(D.seen.includes(x.id))continue;D.seen.push(x.id);
+   if(x.type=='appt')D.appts.push({name:x.name,phone:x.phone,slot:x.slot,code:x.code});
+   const z=x.type=='quiz'&&D.quizzes.find(q=>q.id==x.quiz);if(z)z.res.push({sid:x.sid,name:x.name,ok:x.ok,n:x.n,c:x.c,ans:x.ans,essays:x.essays,pending:x.pending})}
+  save();fetch('/api/state',{method:'POST',body:JSON.stringify({key:D.cfg.key,state:D})}).catch(()=>{});if(again)return sync();render();alertBox('همگام‌سازی انجام شد: '+fa(Object.keys(students).length)+' دانشجو')}
+ catch(e){alertBox('اتصال به سرور برقرار نشد')}
+}
+const SYM={alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ε',theta:'θ',lambda:'λ',mu:'μ',pi:'π',rho:'ρ',sigma:'σ',tau:'τ',phi:'φ',omega:'ω',Delta:'Δ',Sigma:'Σ',Omega:'Ω',infty:'∞',partial:'∂',nabla:'∇',pm:'±',times:'×',div:'÷',cdot:'⋅',le:'≤',ge:'≥',ne:'≠',approx:'≈',to:'→',Rightarrow:'⇒',in:'∈',notin:'∉',subset:'⊂',cup:'∪',cap:'∩',emptyset:'∅',forall:'∀',exists:'∃',int:'∫',iint:'∬',oint:'∮',sum:'∑',prod:'∏'};
+function math(src){
+ const k=src.match(/\\[a-zA-Z]+|\\\\|[0-9۰-۹]+(\.[0-9۰-۹]+)?|\s+|./g)||[];let i=0;
+ const skip=()=>{while(k[i]&&!k[i].trim())i++},row=x=>`<mrow>${x}</mrow>`;
+ const seq=end=>{let o='';for(skip();i<k.length&&!end.includes(k[i]);skip())o+=item();return o};
+ const arg=()=>{skip();if(k[i]=='{'){i++;const o=seq(['}']);i++;return row(o)}return i<k.length?atom():row('')};
+ function atom(){const t=k[i++];
+  if(t=='{'){i--;return arg()}
+  if(t[0]=='\\'){const n=t.slice(1);
+   if(n=='frac'){const a=arg();return`<mfrac>${a}${arg()}</mfrac>`}
+   if(n=='sqrt'){skip();if(k[i]=='['){i++;const r=row(seq([']']));i++;return`<mroot>${arg()}${r}</mroot>`}return`<msqrt>${arg()}</msqrt>`}
+   if(n=='vec'||n=='bar')return`<mover>${arg()}<mo>${n=='vec'?'→':'¯'}</mo></mover>`;
+   if(n=='matrix'){skip();i++;let rows='',cells='';while(i<k.length){cells+=`<mtd>${row(seq(['&','\\\\','}']))}</mtd>`;const s=k[i++];if(s=='&')continue;rows+=`<mtr>${cells}</mtr>`;cells='';if(s!='\\\\')break}return row(`<mo>(</mo><mtable>${rows}</mtable><mo>)</mo>`)}
+   if(SYM[n])return/[α-ωΔΣΩ∞∂∅]/.test(SYM[n])?`<mi>${SYM[n]}</mi>`:`<mo>${SYM[n]}</mo>`;
+   return`<mi mathvariant="normal">${esc(n||t)}</mi>`}
+  if(/^[0-9۰-۹]/.test(t))return`<mn>${t}</mn>`;
+  return/\p{L}/u.test(t)?`<mi>${esc(t)}</mi>`:`<mo>${esc(t=='-'?'−':t)}</mo>`}
+ function item(){const big=/^\\(sum|prod|lim)$/.test(k[i]);let b=atom(),sub,sup;
+  for(skip();k[i]=='_'||k[i]=='^';skip()){if(k[i++]=='_')sub=arg();else sup=arg()}
+  if(sub&&sup)return big?`<munderover>${b}${sub}${sup}</munderover>`:`<msubsup>${b}${sub}${sup}</msubsup>`;
+  if(sub)return big?`<munder>${b}${sub}</munder>`:`<msub>${b}${sub}</msub>`;
+  if(sup)return big?`<mover>${b}${sup}</mover>`:`<msup>${b}${sup}</msup>`;return b}
+ let out='';while(i<k.length){out+=seq([]);}
+ return`<math dir="ltr" displaystyle="true">${out}</math>`
+}
+const rich=s=>String(s??'').split('$').map((p,i)=>i%2?math(p):esc(p)).join('');
+const KEYS=[['کسر','\\frac{a}{b}'],['توان','x^{2}'],['اندیس','x_{n}'],['رادیکال','\\sqrt{x}'],['ریشه n','\\sqrt[3]{x}'],['انتگرال','\\int_{a}^{b} f(x) dx'],['مشتق','\\frac{dy}{dx}'],['جزئی','\\frac{\\partial u}{\\partial t}'],['حد','\\lim_{x \\to 0}'],['سیگما','\\sum_{n=1}^{\\infty}'],['ماتریس','\\matrix{a & b \\\\ c & d}'],['بردار','\\vec{v}'],['sin','\\sin x'],['cos','\\cos x'],['ln','\\ln x'],['π','\\pi'],['∞','\\infty'],['θ','\\theta'],['λ','\\lambda'],['α','\\alpha'],['≤','\\le'],['≥','\\ge'],['≠','\\ne'],['±','\\pm'],['∈','\\in'],['→','\\to']];
+const toolbar=()=>`<small>روی یک کادر بزنید، بعد دکمه‌ی فرمول را انتخاب کنید. فرمول بین دو علامت $ قرار می‌گیرد.</small><div class="row">${KEYS.map(([n,v])=>`<button type="button" data-ins="${esc(v)}">${n}</button>`).join('')}</div>`;
+let field=null;
+document.addEventListener('focusin',e=>{if(e.target.matches('[data-f=question] textarea,[data-f=question] input:not([type=file])'))field=e.target});
+function preview(){const f=$('[data-f=question]');if(f)$('#pv').innerHTML=['t','o0','o1','o2','o3'].map((n,i)=>{const v=f.elements[n].value;return v?`<div class="item">${i?'گزینه '+fa(i)+': ':''}${rich(v)}</div>`:''}).join('')}
+document.addEventListener('input',e=>{if(e.target.closest('[data-f=question]'))preview()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ins]');if(!b)return;const f=field?.isConnected?field:$('[data-f=question] textarea'),p=f.selectionStart??f.value.length,inside=(f.value.slice(0,p).split('$').length-1)%2;f.setRangeText(inside?b.dataset.ins:'$'+b.dataset.ins+'$',p,f.selectionEnd??p,'end');f.focus();preview()});
+const roomSel=v=>`<select name="room" aria-label="کلاس"><option value="">همه کلاس‌ها</option>${D.rooms.map(r=>`<option value="${r.id}" ${v==r.id?'selected':''}>${esc(r.name)}</option>`).join('')}</select>`;
+const rname=x=>`<small>[${esc(D.rooms.find(r=>r.id==x.room)?.name||'همه کلاس‌ها')}]</small>`;
+const MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+function jalali(y,m,d){const f=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'}),t=new Date(y+621,2,1,12);for(let i=0;i<400;i++,t.setDate(t.getDate()+1)){const p=Object.fromEntries(f.formatToParts(t).map(x=>[x.type,parseInt(x.value)]));if(p.year==y&&p.month==m&&p.day==d)return t}return null}
+const pick=(n,a,v)=>`<select name="${n}" aria-label="${n}">${a.map(([k,t])=>`<option value="${k}" ${v==k?'selected':''}>${t}</option>`).join('')}</select>`;
+function whenFields(z){const w=z.when||{};return `<small>تاریخ و ساعت شروع (بدون روز = همیشه باز)</small><div class="row">${pick('d',[['','روز'],...Array.from({length:31},(_,i)=>[i+1,fa(i+1)])],w.d)}${pick('m',MONTHS.map((t,i)=>[i+1,t]),w.m)}${pick('y',[1405,1406,1407].map(y=>[y,fa(y)]),w.y)}</div><input type="time" name="clock" aria-label="ساعت" value="${esc(w.clock||'')}">`}
+const essayBox=i=>`<textarea name="t${i}" rows="4" placeholder="پاسخ تشریحی"></textarea><small>یا عکس پاسخ دست‌نویس</small><input type="file" name="e${i}" accept="image/*">`;
+async function collect(z,o){let ok=0,n=0;const c=[],ans=[],essays=[];for(const[i,q]of z.q.entries()){if(q.essay){n+=q.max;c[i]=0;let img='';const f=o['e'+i];if(f&&f.size){try{img=await shrink(f,800,.6)}catch(x){}}essays.push({i,text:o['t'+i]||'',img})}else{n++;ans[i]=o['q'+i]===undefined?null:+o['q'+i];c[i]=o['q'+i]!==undefined&&+o['q'+i]===q.a;ok+=+c[i]}}return{ok,n,c,ans,essays,pending:essays.length>0}}
+function gradeBox(z){return z.res.map((r,k)=>!r.pending?'':box('تصحیح: '+esc(r.name),form('grade',`<input type="hidden" name="k" value="${k}">`+r.essays.map(e=>{const q=z.q[e.i];return q?`<div class="item"><b>${rich(q.t)}</b>${pic(q)}<p style="white-space:pre-wrap">${esc(e.text)||'(بدون متن)'}</p>${e.img?`<img class="qi" src="${esc(e.img)}" alt="پاسخ دانشجو">`:''}<input name="s${e.i}" inputmode="decimal" placeholder="نمره از ${fa(q.max)}"></div>`:''}).join(''),'ثبت تصحیح'))).join('')}
+const sheet=(items,r)=>r.ans?`<details><summary>پاسخنامه</summary>${items.map(([q,i],k)=>`<div class="item">${fa(k+1)}. ${rich(q.t)}<br>${q.essay?'تشریحی (تصحیح توسط استاد)':`پاسخ: ${r.ans[i]==null?'بدون پاسخ':rich(q.o[r.ans[i]])} ${r.ans[i]===q.a?'✅':'❌'}<br>کلید: ${rich(q.o[q.a])}`}</div>`).join('')}</details>`:'';
+const V={
+sync(){return box('همگام‌سازی با سرور','<button data-pull>دریافت اطلاعات استاد از سرور (روی دستگاه جدید)</button> <input id="pk" type="password" placeholder="کلید استاد"><button class="p" data-sync>ارسال نمرات و دریافت نتایج و نوبت‌ها</button>')+box('رمز دانشجویان',D.students.filter(s=>s.sid).map(s=>`<div class="item">${esc(s.name)} - ${esc(s.sid)}<br>رمز: <bdi>${esc(s.pass||'بعد از همگام‌سازی ساخته می‌شود')}</bdi></div>`).join('')||'<small>ابتدا برای دانشجویان شماره ثبت کنید.</small>')},
+appts(){return box('نوبت‌های ثبت‌شده',D.appts.length?`<div class="tbl"><table><tr><th>نوبت</th><th>نام</th><th>تماس</th><th>کد پیگیری</th><th>وضعیت</th></tr>${D.appts.map(a=>`<tr><td>${esc(a.slot)}</td><td>${esc(a.name)}</td><td>${esc(a.phone)}</td><td>${esc(a.code)}</td><td>${a.ok?'تأیید':'در انتظار'}</td></tr>`).join('')}</table></div>`+(window.Android?'<button class="p" data-pdfa>خروجی PDF</button>':''):'<small>نوبتی ثبت نشده است.</small>')
+ +`<div class="np">${box('ثبت دستی نوبت رسیده با پیامک',form('manual',F('name','نام داوطلب')+F('phone','شماره تماس')+F('code','کد پیگیری')+`<select name="slot">${slotOptions()}</select>`,'افزودن به فهرست'))}</div>`},
+exam(){
+ const z=D.quizzes.find(x=>x.id==quiz);
+ if(!z)return box('آزمون‌ها',D.quizzes.map(x=>`<div class="item"><button class="p" data-quiz="${x.id}">${esc(x.title)}</button> <small>${fa(x.q.length)} سؤال</small> ${rname(x)} <small>${esc(x.atText||'')}</small> ${link(x.link,'ورود به صفحه آزمون')}</div>`).join('')||'<small>آزمونی ساخته نشده است.</small>')
+  +box('ساخت آزمون',form('quiz',F('title','عنوان آزمون')+F('min','مدت آزمون (دقیقه)','number')+roomSel()+F('link','لینک صفحه آزمون (اختیاری)','url'),'ساخت آزمون'));
+ const back='<button data-go="exam">بازگشت</button><p></p>';
+ if(taking)return back+box(esc(z.title),'<b id="clock"></b>'+form('take',F('name','نام آزمون‌دهنده')+z.q.map((q,i)=>`<div class="item"><b>${fa(i+1)}. ${rich(q.t)}</b>${pic(q)}${q.essay?essayBox(i):q.o.map((o,j)=>`<label style="display:block"><input type="radio" name="q${i}" value="${j}" style="width:auto"> ${rich(o)}</label>`).join('')}</div>`).join(''),'پایان و ثبت آزمون'));
+ return'<div class="np">'+back+box(esc(z.title),form('time',`<input name="min" type="number" min="0" placeholder="مدت (دقیقه)" value="${esc(z.min)}">`+roomSel(z.room)+whenFields(z)+`<input name="price" inputmode="numeric" placeholder="هزینه آزمون به تومان (خالی = رایگان)" value="${esc(z.price)}">`+pick('fixed',[['','شناور: هر نفر از لحظه ورود، کل زمان'],['1','غیرشناور: زمان از ساعت شروع امتحان']],z.fixed),'ذخیره کلاس و زمان')+(z.q.length?'<button class="p" data-take>شروع آزمون</button> ':'')+link(z.link,'ورود به صفحه آزمون آنلاین'))
+  +box('طرح سؤال',form('question',toolbar()+'<select name="kind" aria-label="نوع سؤال"><option value="">چهارگزینه‌ای</option><option value="essay">تشریحی</option></select><input name="max" type="number" step="any" min="0" placeholder="بارم سؤال تشریحی">'+'<textarea name="t" placeholder="متن سؤال"></textarea><small>تصویر صورت سؤال (اختیاری)</small><input type="file" name="img" accept="image/*">'+[0,1,2,3].map(j=>F('o'+j,'گزینه '+fa(j+1))).join('')+'<label>گزینه درست<select name="a">'+[0,1,2,3].map(j=>`<option value="${j}">گزینه ${fa(j+1)}</option>`).join('')+'</select></label><small>پیش‌نمایش</small><div id="pv"></div>','افزودن سؤال'))
+  +box('سؤال‌ها',z.q.map((q,i)=>`<div class="item">${fa(i+1)}. ${rich(q.t)}${pic(q)}<br><small>${q.essay?'تشریحی، بارم '+fa(q.max):'پاسخ: '+rich(q.o[q.a])}</small> <button data-delqq="${i}">حذف</button></div>`).join('')||'<small>هنوز سؤالی نیست.</small>')
+  +box('نتایج',z.res.map(r=>`<div class="item">${esc(r.name)}: ${r.pending?'در انتظار تصحیح':`امتیاز ${fa(r.ok)} از ${fa(r.n)}، نمره ${fa(r.ok/r.n*20)}، ${fa(r.ok/r.n*100,0)}٪`}${sheet(z.q.map((q,i)=>[q,i]),r)}</div>`).join('')||'<small>هنوز نتیجه‌ای نیست.</small>')
+  +gradeBox(z)+`<button data-delq="${z.id}">حذف این آزمون</button></div>`+quizReport(z)
+},
+home(){const c=['#0b7a75','#c0455a','#2f66c4','#b56a00','#6a4bb5','#0f8f93'],t=['کلاس‌ها','فیلم‌های آموزشی','کلاس آنلاین','مشاوره و انتخاب رشته','جزوات و منابع کنکور','آزمون آنلاین'];
+ return`<div class="hero"><h2>خوش آمدید</h2>امروز از کدام بخش شروع می‌کنید؟</div><div class="grid">${Object.keys(tabs).map((k,i)=>`<button data-go="${k}"><span style="--c:${c[i]}">${icon(icons[k])}</span>${t[i]}</button>`).join('')}</div>`},
+students(){
+ const s=D.students[sel];
+ if(s)return`<button data-back>بازگشت</button><p></p>`+box(esc(s.name),form('sid',`<input name="sid" inputmode="numeric" placeholder="شماره دانشجویی" value="${esc(s.sid)}"><input name="pass" placeholder="رمز ورود (حداقل ۶ رقم)" value="${esc(s.pass)}"><label><input type="checkbox" name="vip" style="width:auto" ${s.vip?'checked':''}> مشترک فیلم‌های ویژه</label> `,'ذخیره'))+box('تحلیل نمرات',analysis(s))+smart(s)+(s.comment?`<section class="pr"><h2>نظر معلم</h2>${esc(s.comment)}</section>`:'')
+  +box('نظر معلم',form('comment',`<textarea name="c" rows="3">${esc(s.comment)}</textarea>`,'ذخیره نظر'))+del('students',sel);
+ const r=D.rooms.find(x=>x.id==room);
+ if(!r)return box('کلاس‌های من',D.rooms.map(x=>`<div class="item row"><button class="p" data-room="${x.id}">${esc(x.name)}</button><small>${fa(D.students.filter(s=>s.cls==x.id).length)} نفر</small></div>`).join('')||'<small>هنوز کلاسی اضافه نشده است.</small>')
+  +box('افزودن کلاس',form('room',F('name','نام کلاس، مثلاً معادلات دیفرانسیل'),'افزودن کلاس'));
+ const list=D.students.map((s,i)=>[s,i]).filter(x=>x[0].cls==r.id);
+ return`<div class="np"><button data-go="students">بازگشت به کلاس‌ها</button><p></p>`+box(esc(r.name),
+  list.length?`<div class="tbl"><table><tr><th>نام</th>${r.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${list.map(([s,i])=>`<tr><td><button data-sel="${i}">${esc(s.name)}</button></td>${r.cols.map((c,j)=>`<td><input inputmode="decimal" data-r="${i}" data-c="${j}" aria-label="${esc(s.name+' '+c)}" value="${s.scores.find(x=>x.s==r.name&&x.e==c)?.v??''}"></td>`).join('')}</tr>`).join('')}</table></div><small>نمره از ۲۰؛ خودکار ذخیره می‌شود. برای نظر و کارنامه روی نام بزنید.</small>`:'<small>اسامی را اضافه کنید.</small>')
+  +box('افزودن دانشجو یا دانش‌آموز',form('member','<textarea name="n" rows="3" placeholder="هر خط: نام، شماره دانشجویی"></textarea>','افزودن اسامی')+'<small>یا فایل اکسل (xlsx یا csv)؛ نام‌ها در ستون‌های برگه اول</small><input type="file" id="xl">')
+  +box('افزودن ستون نمره',form('col',F('c','مثلاً میان‌ترم'),'افزودن ستون'))
+  +box('تحلیل آزمون',`<div class="row">${r.cols.map((c,j)=>`<button data-exam="${j}" class="${exam===j?'p':''}">${esc(c)}</button>`).join('')}</div>`)
+  +`</div><div id="rep">${report(r)}</div><div class="np"><button data-delroom="${r.id}">حذف این کلاس</button></div>`
+},
+videos(){
+ return`<div class="row"><button data-free="1" class="${free?'p':''}">فیلم‌های رایگان</button><button data-free="" class="${free?'':'p'}">ویژه مشترکین</button></div><p></p>`
+ +(free?'':box('خرید اشتراک',['یک‌ماهه','سه‌ماهه','یک‌ساله'].map((n,i)=>`<div class="item row"><b>اشتراک ${n}</b><span>${esc(D.cfg['p'+i]||'قیمت تعیین نشده')}</span>${link(D.cfg.pay,'پرداخت')||'<small>لینک درگاه را در تنظیمات وارد کنید</small>'}</div>`).join('')))
+ +box('فیلم‌ها',D.videos.map((v,i)=>v.free==free?`<div class="item"><b>${esc(v.title)}</b> ${rname(v)} ${link(v.u,'تماشا')} ${v.file?`<button data-play="${v.file}">پخش</button>`:''} ${del('videos',i)}<div></div></div>`:'').join('')||'<small>فیلمی اضافه نشده است.</small>')
+ +box('افزودن فیلم',form('video',F('title','عنوان')+F('u','لینک (آپارات، یوتیوب و...)','url')+'<small>یا فایل ویدیو از دستگاه</small><input type="file" name="f" accept="video/*">'+S('free',['رایگان','اشتراکی'])+roomSel(),'افزودن فیلم'))
+},
+classes(){
+ return box('کلاس‌ها',D.classes.map((c,i)=>`<div class="item"><b>${esc(c.title)}</b> ${rname(c)} <small>${esc(c.pf)}، ${esc(c.time)}، ${esc(c.price||'رایگان')}</small><br>${link(c.u,'ورود به کلاس')} ${link(c.price&&D.cfg.pay,'پرداخت هزینه')} ${del('classes',i)}</div>`).join('')||'<small>کلاسی تعریف نشده است.</small>')
+ +(D.classes.length?box('ثبت‌نام در دوره',form('reg',S('course',D.classes.map(c=>c.title))+F('name','نام')+F('phone','شماره تماس','tel'),'ثبت‌نام'))+box('ثبت‌نام‌ها',D.regs.map((r,i)=>`<div class="item">${esc(r.name)}، ${esc(r.phone)}، ${esc(r.course)} ${del('regs',i)}</div>`).join('')):'')
+ +box('تعریف کلاس',form('class',F('title','نام دوره')+S('pf',['اسکای‌روم','ادوبی کانکت','بیگ‌بلوباتن','گوگل میت','سایر'])+F('u','لینک کلاس','url')+F('time','زمان برگزاری')+F('price','هزینه (خالی = رایگان)')+roomSel(),'افزودن کلاس'))
+},
+advice(){
+ return booking()+box('درخواست مشاوره کنکور',form('req',F('name','نام')+F('phone','شماره تماس','tel')+S('g',['ریاضی','تجربی','انسانی','هنر','زبان'])+F('rank','رتبه یا تراز')+'<textarea name="q" placeholder="سؤال شما"></textarea>','ثبت درخواست')+D.reqs.map((r,i)=>`<div class="item">${esc(r.name)}، ${esc(r.phone)}، ${esc(r.g)}، ${esc(r.rank)}<br>${esc(r.q)} ${del('reqs',i)}</div>`).join(''))
+ +box('فهرست انتخاب رشته',D.choices.map((c,i)=>`<div class="item row"><b>${fa(i+1)}</b> ${esc(c.major)}، ${esc(c.uni)} ${i?`<button data-up="${i}">بالا ببر</button>`:''}${del('choices',i)}</div>`).join('')+form('choice',F('major','رشته')+F('uni','دانشگاه و دوره'),'افزودن اولویت')+`<small>ظرفیت و شرایط را با دفترچه رسمی ${link('https://www.sanjesh.org','سازمان سنجش')} تطبیق دهید.</small>`)
+},
+notes(){
+ return box('جزوات و منابع',D.notes.map((n,i)=>`<div class="item"><b>${esc(n.title)}</b> ${rname(n)} <small>${esc(n.cat)}</small> ${link(n.u,'دریافت')} ${del('notes',i)}</div>`).join('')||'<small>منبعی اضافه نشده است.</small>')
+ +box('افزودن منبع',form('note',F('title','عنوان')+S('cat',['جزوه درسی','منبع کنکور','نمونه سؤال'])+F('u','لینک فایل','url')+roomSel(),'افزودن منبع'))
+},
+contact(){return box('تماس با ما',`<p>ایمیل: <a href="mailto:aboueshaghi@gmail.com">aboueshaghi@gmail.com</a></p>`)},
+faq(){return box('سؤالات متداول',[['تراز چطور حساب می‌شود؟','۵۰۰۰ به‌اضافه ۱۰۰۰ برابر نمره Z نسبت به همان درس و آزمون.'],['اطلاعات کجا ذخیره می‌شود؟','فقط در مرورگر همین دستگاه. از تنظیمات پشتیبان بگیرید.'],['چطور اشتراک بخرم؟','از بخش فیلم‌ها، ویژه مشترکین.']].map(q=>`<details class="item"><summary>${q[0]}</summary>${q[1]}</details>`).join(''))},
+about(){return box('درباره ما','<p>همیار من، همراه آموزش: کارنامه تحلیلی، فیلم، کلاس آنلاین، مشاوره و جزوه.</p>')},
+settings(){return box('تنظیمات مدیر',form('cfg',[['pay','لینک درگاه پرداخت (https)'],['p0','قیمت یک‌ماهه'],['p1','قیمت سه‌ماهه'],['p2','قیمت یک‌ساله'],['fee','هزینه نوبت مشاوره'],['key','کلید استاد (همان TEACHER_KEY سرور)']].map(([k,p])=>`<input name="${k}" placeholder="${p}" aria-label="${p}" value="${esc(D.cfg[k])}">`).join(''),'ذخیره'))
+ +box('پشتیبان‌گیری',`<small>این متن را کپی و نگه دارید؛ برای بازیابی همین‌جا جای‌گذاری کنید.</small>`+form('restore',`<textarea name="j" rows="5" dir="ltr">${esc(JSON.stringify(D))}</textarea>`,'بازیابی'))}
+};
+function render(){
+ $('#app').innerHTML=V[tab]();
+ $('#tabs').innerHTML=Object.entries({home:'خانه',...tabs}).map(([k,v])=>`<button data-go="${k}" class="${k==tab?'on':''}">${icon(icons[k])}${v}</button>`).join('');
+}
+$('#menu').innerHTML=[['contact','تماس با ما'],['sync','همگام‌سازی و رمزها'],['appts','نوبت‌ها و PDF'],['faq','سؤالات متداول'],['about','درباره ما'],['settings','تنظیمات و پشتیبان'],['home','صفحه اصلی']].map(([k,v])=>`<button data-go="${k}">${v}</button>`).join('');
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open(KEY,1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>ok(r.result);r.onerror=no});
+const tx=async(m,f)=>{const db=await idb();return new Promise((ok,no)=>{const t=db.transaction('v',m),q=f(t.objectStore('v'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=no})};
+document.addEventListener('click',async e=>{
+ if(e.target.closest('[data-pay]'))paid=true;
+ const b=e.target.closest('button');
+ if(e.target.closest('#mb')){$('#menu').classList.toggle('open');return}
+ $('#menu').classList.remove('open');
+ if(!b||b.closest('form'))return;const d=b.dataset;
+ if('pdf'in d){Android.print(sel===null?'تحلیل آزمون':'کارنامه '+D.students[sel].name);return}
+ if('pdfa'in d){Android.print('نوبت‌های انتخاب رشته');return}
+ if('exp'in d){const s=D.students[sel];if(!s.sid)return alertBox('اول شماره دانشجویی را ذخیره کنید');const t=pack(s);if(window.Android)Android.save('hamyar-'+s.sid+'.txt',t);else $('#out').innerHTML=`<p><small>این متن را در فایلی متنی ذخیره و برای دانشجو بفرستید.</small></p><textarea rows="4" dir="ltr">${esc(t)}</textarea>`;return}
+ if('sync'in d)return sync();
+ if('pull'in d){const key=$('#pk').value||D.cfg.key;try{const r=await fetch('/api/state',{method:'POST',body:JSON.stringify({key})}),j=await r.json();if(!r.ok)return alertBox(j.error);Object.assign(D,j.state);save();render();alertBox('اطلاعات دریافت شد')}catch(x){alertBox('اتصال برقرار نشد')}return}
+ if(d.quiz){quiz=+d.quiz;taking=false}
+ else if('take'in d){taking=true;render();startTimer(+D.quizzes.find(x=>x.id==quiz).min);return}
+ else if(d.ok&&b.hasAttribute('data-ok')){D.appts[+d.ok].ok=true;save()}
+ else if(d.delqq||d.delq){if(!d.ok){d.ok=1;b.textContent='برای حذف دوباره بزنید';return}if(d.delq){D.quizzes=D.quizzes.filter(x=>x.id!=d.delq);quiz=null}else D.quizzes.find(x=>x.id==quiz).q.splice(+d.delqq,1);save()}
+ else if(d.room){room=+d.room;exam=null}
+ else if('exam'in d)exam=+d.exam;
+ else if(d.delroom){if(!d.ok){d.ok=1;b.textContent='کلاس و دانشجویانش حذف می‌شوند؛ دوباره بزنید';return}D.rooms=D.rooms.filter(x=>x.id!=d.delroom);D.students=D.students.filter(s=>s.cls!=d.delroom);room=null;save()}
+ else if(d.go){tab=d.go;sel=null;room=null;quiz=null;taking=false}
+ else if('sel'in d)sel=+d.sel;
+ else if('back'in d)sel=null;
+ else if('free'in d)free=!!d.free;
+ else if(d.play){try{const f=await tx('readonly',s=>s.get(+d.play)),v=document.createElement('video');v.controls=true;v.src=URL.createObjectURL(f);v.style.width='100%';b.parentNode.lastElementChild.replaceChildren(v)}catch(x){alertBox('فایل ویدیو روی این دستگاه پیدا نشد')}return}
+ else if(d.del||'ds'in d){if(!d.ok){d.ok=1;b.textContent='برای حذف دوباره بزنید';return}
+  if(d.del){D[d.del].splice(+d.i,1);if(d.del=='students')sel=null}else D.students[sel].scores.splice(+d.ds,1);save()}
+ else if(d.up){const i=+d.up;[D.choices[i-1],D.choices[i]]=[D.choices[i],D.choices[i-1]];save()}
+ else return;
+ render()
+});
+document.addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target,a=f.dataset.f,o=Object.fromEntries(new FormData(f)),first=f.querySelector('input,textarea');
+ if(!['grade','comment','cfg','restore','question','take','time','sid'].includes(a)&&first&&!first.value.trim())return alertBox('فیلد اول را پر کنید');
+ if(a=='student')D.students.push({...o,scores:[],comment:''});
+ if(a=='score'){const v=parseFloat(o.v);if(!o.e.trim()||!(v>=0&&v<=20))return alertBox('نام آزمون و نمره بین ۰ تا ۲۰ را وارد کنید');
+  const l=D.students[sel].scores,n={s:o.s.trim(),e:o.e.trim(),v},i=l.findIndex(x=>x.s==n.s&&x.e==n.e);i<0?l.push(n):l[i]=n}
+ const z=D.quizzes.find(x=>x.id==quiz);
+ if(a=='quiz')D.quizzes.push({id:Date.now(),title:o.title,link:o.link,min:o.min,room:o.room,q:[],res:[]});
+ if(a=='question'){const opts=[o.o0,o.o1,o.o2,o.o3].map(x=>x.trim());const essay=o.kind=='essay';if(!essay&&opts.some(x=>!x))return alertBox('هر چهار گزینه را بنویسید');if(essay&&!(+o.max>0))return alertBox('بارم سؤال تشریحی را وارد کنید');let img='';if(o.img&&o.img.size){try{img=await shrink(o.img)}catch(x){return alertBox('تصویر خوانده نشد')}}if(!o.t.trim()&&!img)return alertBox('متن یا تصویر سؤال را وارد کنید');z.q.push({t:o.t,o:opts,a:+o.a,img,essay,max:+o.max})}
+ if(a=='take'){clearInterval(timer);const r=await collect(z,o);z.res.push({name:o.name.trim()||'بدون نام',...r});taking=false;save();render();return alertBox('آزمون ثبت شد')}
+ if(a=='grade'){const r=z.res[+o.k],sc={};for(const e of r.essays){const q=z.q[e.i];if(!q)continue;const t=digits(o['s'+e.i]).replace(/[٫\/,]/,'.'),v=Number(t);if(t===''||!(v>=0&&v<=q.max))return alertBox('نمره هر سؤال را بین صفر و بارم وارد کنید');sc[e.i]=v}
+  for(const e of r.essays){const q=z.q[e.i];if(q){r.ok+=sc[e.i];r.c[e.i]=sc[e.i]/q.max}}r.pending=false;delete r.essays}
+ if(a=='time'){let at=0,atText='';if(o.d){const t=jalali(+o.y,+o.m,+o.d);if(!t||!o.clock)return alertBox('تاریخ درست و ساعت را وارد کنید');const[H,M]=o.clock.split(':');t.setHours(+H,+M,0,0);at=t.getTime();atText=`${fa(+o.d)} ${MONTHS[o.m-1]} ${fa(+o.y)}، ساعت ${fa(+H)}:${M.replace(/[0-9]/g,n=>fa(+n))}`}if(o.fixed&&(!at||!(+o.min>0)))return alertBox('برای حالت غیرشناور باید تاریخ، ساعت و مدت آزمون وارد شود');Object.assign(z,{price:o.price,fixed:o.fixed,min:o.min,room:o.room,at,atText,when:{d:o.d,m:o.m,y:o.y,clock:o.clock}})}
+ if(a=='appt'){if(!url(D.cfg.pay))return alertBox('درگاه پرداخت تنظیم نشده است');if(!paid)return alertBox('ابتدا هزینه را در درگاه پرداخت کنید');if(!o.phone.trim()||!/^[0-9۰-۹]{6,}$/.test((o.code||'').trim()))return alertBox('شماره تماس و کد پیگیری معتبر را وارد کنید');if(!o.slot||D.appts.filter(x=>x.slot==o.slot).length>=2)return alertBox('این نوبت در دسترس نیست');D.appts.push(o);paid=false}
+ if(a=='manual'){if(!o.slot||D.appts.filter(x=>x.slot==o.slot).length>=2)return alertBox('ظرفیت این نوبت تکمیل است');D.appts.push(o)}
+ const rm=D.rooms.find(x=>x.id==room);
+ if(a=='room'){const name=o.name.trim();if(D.rooms.some(x=>x.name==name))return alertBox('کلاسی با این نام وجود دارد');D.rooms.push({id:Date.now(),name,cols:['آزمون ۱','آزمون ۲','آزمون ۳']})}
+ if(a=='member')o.n.split('\n').forEach(addMember);
+ if(a=='sid'){D.students[sel].sid=digits(o.sid);D.students[sel].vip=!!o.vip;D.students[sel].pass=digits(o.pass)}
+ if(a=='col'){const c=o.c.trim();if(rm.cols.includes(c))return alertBox('این ستون وجود دارد');rm.cols.push(c)}
+ if(a=='comment')D.students[sel].comment=o.c;
+ if(a=='video'){const file=o.f;delete o.f;o.free=o.free=='رایگان';if(file&&file.size){o.file=Date.now();try{await tx('readwrite',s=>s.put(file,o.file))}catch(x){return alertBox('ذخیره فایل ممکن نشد؛ لینک وارد کنید')}}D.videos.push(o)}
+ const k={class:'classes',reg:'regs',req:'reqs',choice:'choices',note:'notes'}[a];if(k)D[k].push(o);
+ if(a=='cfg')D.cfg=o;
+ if(a=='restore'){try{const j=JSON.parse(o.j);if(!Array.isArray(j.students))throw 0;Object.assign(D,{rooms:[]},j);migrate()}catch(x){return alertBox('متن پشتیبان معتبر نیست')}}
+ save();render();if(['comment','cfg','restore','req','reg','time'].includes(a))alertBox('ثبت شد')
+});
+document.addEventListener('change',e=>{
+ const i=e.target,d=i.dataset;if(d.r===undefined)return;
+ const r=D.rooms.find(x=>x.id==room),l=D.students[d.r].scores,c=r.cols[d.c],k=l.findIndex(x=>x.s==r.name&&x.e==c);
+ const t=i.value.trim().replace(/[۰-۹]/g,x=>x.charCodeAt(0)-1776).replace(/[٠-٩]/g,x=>x.charCodeAt(0)-1632).replace(/[٫\/,]/,'.'),v=Number(t);
+ if(t===''){if(k>=0)l.splice(k,1)}else if(v>=0&&v<=20){const n={s:r.name,e:c,v};k<0?l.push(n):l[k]=n}else{i.value=k<0?'':l[k].v;return alertBox('نمره باید بین ۰ تا ۲۰ باشد')}
+ save();$('#rep').innerHTML=report(r)
+});
+const M=[['∫₀^∞ e^(-x²) dx = √π/2',20,40,17],["y'' + p(x)y' + q(x)y = 0",150,95,15],['π',300,60,64],['∑ 1/n² = π²/6',30,150,18],['e^(iπ) + 1 = 0',200,180,19],['∂u/∂t = α ∇²u',40,250,18],['∞',310,250,48],['lim (1+1/n)ⁿ = e',170,300,15],['dy/dx = ky',250,345,16],['√',120,210,40],['Δ',20,340,36]];
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="380" height="370" fill="#6677e0" fill-opacity=".2" font-family="serif" direction="ltr">${M.map(([t,x,y,s])=>`<text x="${x}" y="${y}" font-size="${s}">${t}</text>`).join('')}</svg>`;
+document.documentElement.style.setProperty('--math',`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+document.addEventListener('change',async e=>{
+ const i=e.target;if(i.id!='xl'||!i.files[0])return;
+ try{const k=(await readNames(i.files[0])).reduce((p,l)=>p+addMember(l),0);save();render();alertBox(fa(k)+' نام اضافه شد')}catch(x){alertBox('فایل خوانده نشد؛ فایل xlsx یا csv انتخاب کنید')}
+});
+$('#enter').onclick=()=>$('#splash').remove();
+render();
+</script>
+</body>
+</html>
