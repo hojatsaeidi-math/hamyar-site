@@ -206,7 +206,7 @@ async function sync(){
  const students={};let common={};
  for(const s of D.students){if(!s.sid||students[s.sid])continue;const same=D.students.filter(x=>x.sid==s.sid);let pass=same.map(x=>x.pass).find(x=>x&&x.length>=6);if(!pass)pass=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);same.forEach(x=>x.pass=pass);
   const {classes,quizzes,notes,...data}=JSON.parse(pack(s));data.vip=!!s.vip;students[s.sid]={pass,data}}
- common={classes:D.classes,quizzes:D.quizzes.map(({res,...q})=>q),notes:D.notes,pub:D.videos.filter(v=>v.free&&v.u&&!v.room),vip:D.videos.filter(v=>!v.free&&v.u&&!v.room),cfg:{fee:D.cfg.fee,fee2:D.cfg.fee2,p0:D.cfg.p0,p1:D.cfg.p1,p2:D.cfg.p2}};
+ common={classes:D.classes,quizzes:D.quizzes.map(({res,...q})=>q),notes:D.notes,pub:D.videos.filter(v=>v.free&&v.u&&onsite(v)),vip:D.videos.filter(v=>!v.free&&v.u&&onsite(v)),cfg:{fee:D.cfg.fee,fee2:D.cfg.fee2,p0:D.cfg.p0,p1:D.cfg.p1,p2:D.cfg.p2}};
  save();
  try{const r=await fetch(SERVER+'/api/sync',{method:'POST',body:JSON.stringify({key:D.cfg.key,students,common})}),j=await r.json();if(!r.ok)return alertBox(j.error);
   D.regs2=j.regs||[];D.seen??=[];const again=j.inbox.some(x=>x.type=='quiz'&&!D.seen.includes(x.id));for(const x of j.inbox){if(D.seen.includes(x.id))continue;D.seen.push(x.id);
@@ -259,6 +259,8 @@ async function collect(z,o){let ok=0,n=0;const c=[],ans=[],essays=[];for(const[i
 function gradeBox(z){return z.res.map((r,k)=>!r.pending?'':box('تصحیح: '+esc(r.name),form('grade',`<input type="hidden" name="k" value="${k}">`+r.essays.map(e=>{const q=z.q[e.i];return q?`<div class="item"><b>${rich(q.t)}</b>${pic(q)}<p style="white-space:pre-wrap">${esc(e.text)||'(بدون متن)'}</p>${e.img?`<img class="qi" src="${esc(e.img)}" alt="پاسخ دانشجو">`:''}<input name="s${e.i}" inputmode="decimal" placeholder="نمره از ${fa(q.max)}"></div>`:''}).join(''),'ثبت تصحیح'))).join('')}
 const sheet=(items,r)=>r.ans?`<details><summary>پاسخنامه</summary>${items.map(([q,i],k)=>`<div class="item">${fa(k+1)}. ${rich(q.t)}<br>${q.essay?'تشریحی (تصحیح توسط استاد)':`پاسخ: ${r.ans[i]==null?'بدون پاسخ':rich(q.o[r.ans[i]])} ${r.ans[i]===q.a?'✅':'❌'}<br>کلید: ${rich(q.o[q.a])}`}</div>`).join('')}</details>`:'';
 const KIND={class:'کلاس',quiz:'آزمون',appt:'مشاوره',sub:'اشتراک فیلم',video:'فیلم'};
+const onsite=x=>x.site??!x.room;
+const siteBtn=(k,i)=>`<button data-site="${k}:${i}" class="${onsite(D[k][i])?'p':''}">${onsite(D[k][i])?'✅ در سایت عمومی است (برای برداشتن بزنید)':'نمایش در سایت عمومی برای ثبت‌نام'}</button>`;
 const V={
 web(){return box('ثبت‌نام‌های سایت',(D.regs2||[]).map(r=>`<div class="item">${esc(r.name)} - <bdi>${esc(r.phone)}</bdi><br><small>${r.paid.map(p=>esc(p.replace(/^\w+/,k=>KIND[k]||k))).join('، ')||'بدون پرداخت'}</small></div>`).join('')||'<small>برای دریافت فهرست، همگام‌سازی کنید.</small>')},
 sync(){return box('همگام‌سازی با سرور','<button data-pull>دریافت اطلاعات استاد از سرور (روی دستگاه جدید)</button> <input id="pk" type="password" placeholder="کلید استاد"><button class="p" data-sync>ارسال نمرات و دریافت نتایج و نوبت‌ها</button>')+box('رمز دانشجویان',D.students.filter(s=>s.sid).map(s=>`<div class="item">${esc(s.name)} - ${esc(s.sid)}<br>رمز: <bdi>${esc(s.pass||'بعد از همگام‌سازی ساخته می‌شود')}</bdi></div>`).join('')||'<small>ابتدا برای دانشجویان شماره ثبت کنید.</small>')},
@@ -266,7 +268,7 @@ appts(){return box('نوبت‌های ثبت‌شده',D.appts.length?`<div clas
  +`<div class="np">${box('ثبت دستی نوبت رسیده با پیامک',form('manual',F('name','نام داوطلب')+F('phone','شماره تماس')+F('code','کد پیگیری')+`<select name="slot">${slotOptions()}</select>`,'افزودن به فهرست'))}</div>`},
 exam(){
  const z=D.quizzes.find(x=>x.id==quiz);
- if(!z)return box('آزمون‌ها',D.quizzes.map(x=>`<div class="item"><button class="p" data-quiz="${x.id}">${esc(x.title)}</button> <small>${fa(x.q.length)} سؤال</small> ${rname(x)} <small>${esc(x.atText||'')}</small> ${link(x.link,'ورود به صفحه آزمون')}</div>`).join('')||'<small>آزمونی ساخته نشده است.</small>')
+ if(!z)return box('آزمون‌ها',D.quizzes.map(x=>`<div class="item"><button class="p" data-quiz="${x.id}">${esc(x.title)}</button> <small>${fa(x.q.length)} سؤال</small> ${rname(x)} <small>${esc(x.atText||'')}</small><div>${siteBtn('quizzes',D.quizzes.indexOf(x))}</div> ${link(x.link,'ورود به صفحه آزمون')}</div>`).join('')||'<small>آزمونی ساخته نشده است.</small>')
   +box('ساخت آزمون',form('quiz',F('title','عنوان آزمون')+F('min','مدت آزمون (دقیقه)','number')+S('paid',['رایگان','پولی'])+F('price','مبلغ به تومان (فقط برای پولی)')+roomSel()+F('link','لینک صفحه آزمون (اختیاری)','url'),'ساخت آزمون'));
  const back='<button data-go="exam">بازگشت</button><p></p>';
  if(taking)return back+box(esc(z.title),'<b id="clock"></b>'+form('take',F('name','نام آزمون‌دهنده')+z.q.map((q,i)=>`<div class="item"><b>${fa(i+1)}. ${rich(q.t)}</b>${pic(q)}${q.essay?essayBox(i):q.o.map((o,j)=>`<label style="display:block"><input type="radio" name="q${i}" value="${j}" style="width:auto"> ${rich(o)}</label>`).join('')}</div>`).join(''),'پایان و ثبت آزمون'));
@@ -296,11 +298,11 @@ students(){
 videos(){
  return`<div class="row"><button data-free="1" class="${free?'p':''}">فیلم‌های رایگان</button><button data-free="" class="${free?'':'p'}">ویژه مشترکین</button></div><p></p>`
  +(free?'':box('خرید اشتراک',['یک‌ماهه','سه‌ماهه','یک‌ساله'].map((n,i)=>`<div class="item row"><b>اشتراک ${n}</b><span>${esc(D.cfg['p'+i]||'قیمت تعیین نشده')}</span>${link(D.cfg.pay,'پرداخت')||'<small>لینک درگاه را در تنظیمات وارد کنید</small>'}</div>`).join('')))
- +box('فیلم‌ها',D.videos.map((v,i)=>v.free==free?`<div class="item"><b>${esc(v.title)}</b> ${rname(v)} ${link(v.u,'تماشا')} ${v.file?`<button data-play="${v.file}">پخش</button>`:''} ${del('videos',i)}<div></div></div>`:'').join('')||'<small>فیلمی اضافه نشده است.</small>')
+ +box('فیلم‌ها',D.videos.map((v,i)=>v.free==free?`<div class="item"><b>${esc(v.title)}</b> ${rname(v)} ${link(v.u,'تماشا')} ${v.file?`<button data-play="${v.file}">پخش</button>`:''} ${del('videos',i)}<div>${siteBtn('videos',i)}</div><div></div></div>`:'').join('')||'<small>فیلمی اضافه نشده است.</small>')
  +box('افزودن فیلم',form('video',F('title','عنوان')+F('u','لینک (آپارات، یوتیوب و...)','url')+'<small>یا فایل ویدیو از دستگاه</small><input type="file" name="f" accept="video/*">'+S('free',['رایگان','پولی'])+F('price','مبلغ به تومان (فقط برای پولی)')+roomSel(),'افزودن فیلم'))
 },
 classes(){
- return box('کلاس‌ها',D.classes.map((c,i)=>`<div class="item"><b>${esc(c.title)}</b> ${rname(c)} <small>${esc(c.pf)}، ${esc(c.time)}، ${esc(c.price||'رایگان')}</small><br>${link(c.u,'ورود به کلاس')} ${link(c.price&&D.cfg.pay,'پرداخت هزینه')} ${del('classes',i)}</div>`).join('')||'<small>کلاسی تعریف نشده است.</small>')
+ return box('کلاس‌ها',D.classes.map((c,i)=>`<div class="item"><b>${esc(c.title)}</b> ${rname(c)} <small>${esc(c.pf)}، ${esc(c.time)}، ${esc(c.price||'رایگان')}</small><br>${link(c.u,'ورود به کلاس')} ${link(c.price&&D.cfg.pay,'پرداخت هزینه')} ${del('classes',i)}<div>${siteBtn('classes',i)}</div></div>`).join('')||'<small>کلاسی تعریف نشده است.</small>')
  +(D.classes.length?box('ثبت‌نام در دوره',form('reg',S('course',D.classes.map(c=>c.title))+F('name','نام')+F('phone','شماره تماس','tel'),'ثبت‌نام'))+box('ثبت‌نام‌ها',D.regs.map((r,i)=>`<div class="item">${esc(r.name)}، ${esc(r.phone)}، ${esc(r.course)} ${del('regs',i)}</div>`).join('')):'')
  +box('تعریف کلاس',form('class',F('title','نام دوره')+S('pf',['اسکای‌روم','ادوبی کانکت','بیگ‌بلوباتن','گوگل میت','سایر'])+F('u','لینک کلاس (برای حضوری خالی)','url')+F('time','زمان برگزاری')+S('mode',['آنلاین','حضوری'])+S('paid',['رایگان','پولی'])+F('price','مبلغ به تومان (فقط برای پولی)')+roomSel(),'افزودن کلاس'))
 },
@@ -309,7 +311,7 @@ advice(){
  +box('فهرست انتخاب رشته',D.choices.map((c,i)=>`<div class="item row"><b>${fa(i+1)}</b> ${esc(c.major)}، ${esc(c.uni)} ${i?`<button data-up="${i}">بالا ببر</button>`:''}${del('choices',i)}</div>`).join('')+form('choice',F('major','رشته')+F('uni','دانشگاه و دوره'),'افزودن اولویت')+`<small>ظرفیت و شرایط را با دفترچه رسمی ${link('https://www.sanjesh.org','سازمان سنجش')} تطبیق دهید.</small>`)
 },
 notes(){
- return box('جزوات و منابع',D.notes.map((n,i)=>`<div class="item"><b>${esc(n.title)}</b> ${rname(n)} <small>${esc(n.cat)}</small> ${link(n.u,'دریافت')} ${del('notes',i)}</div>`).join('')||'<small>منبعی اضافه نشده است.</small>')
+ return box('جزوات و منابع',D.notes.map((n,i)=>`<div class="item"><b>${esc(n.title)}</b> ${rname(n)} <small>${esc(n.cat)}</small> ${link(n.u,'دریافت')} ${del('notes',i)}<div>${siteBtn('notes',i)}</div></div>`).join('')||'<small>منبعی اضافه نشده است.</small>')
  +box('افزودن منبع',form('note',F('title','عنوان')+S('cat',['جزوه درسی','منبع کنکور','نمونه سؤال'])+F('u','لینک فایل','url')+roomSel(),'افزودن منبع'))
 },
 contact(){return box('تماس با ما',`<p>ایمیل: <a href="mailto:aboueshaghi@gmail.com">aboueshaghi@gmail.com</a></p>`)},
@@ -334,6 +336,7 @@ document.addEventListener('click',async e=>{
  if('pdf'in d){Android.print(sel===null?'تحلیل آزمون':'کارنامه '+D.students[sel].name);return}
  if('pdfa'in d){Android.print('نوبت‌های انتخاب رشته');return}
  if('exp'in d){const s=D.students[sel];if(!s.sid)return alertBox('اول شماره دانشجویی را ذخیره کنید');const t=pack(s);if(window.Android)Android.save('hamyar-'+s.sid+'.txt',t);else $('#out').innerHTML=`<p><small>این متن را در فایلی متنی ذخیره و برای دانشجو بفرستید.</small></p><textarea rows="4" dir="ltr">${esc(t)}</textarea>`;return}
+ if(d.site){const[k,i]=d.site.split(':'),x=D[k][+i];x.site=!onsite(x);save();render();return sync()}
  if('sync'in d)return sync();
  if('pull'in d){const key=$('#pk').value||D.cfg.key;try{const r=await fetch('/api/state',{method:'POST',body:JSON.stringify({key})}),j=await r.json();if(!r.ok)return alertBox(j.error);Object.assign(D,j.state);save();render();alertBox('اطلاعات دریافت شد')}catch(x){alertBox('اتصال برقرار نشد')}return}
  if(d.quiz){quiz=+d.quiz;taking=false}

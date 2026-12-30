@@ -55,6 +55,12 @@ def view(d, sid, data):
         out["videos"] = out.get("videos", []) + [v for v in vip if v.get("u") not in have]
     paid = d.get("paid", [])
     def has(kind, ref): return any(p["sid"] == sid and p["kind"] == kind and p["ref"] == str(ref) for p in paid)
+    guest = sid not in d["students"]
+    def opened(kind, x):
+        # a public item shows for site visitors, and for students of other classes who registered
+        return {**x, "room": ""} if x.get("site") and (guest or has(kind, x.get("id", x.get("title")))) else x
+    out["quizzes"] = [opened("quiz", q) for q in out.get("quizzes", [])]
+    out["classes"] = [opened("class", c) for c in out.get("classes", [])]
     out["quizzes"] = [{**q, "q": [], "link": "", "locked": num(q.get("price"))} if num(q.get("price")) and not has("quiz", q["id"]) else q for q in out.get("quizzes", [])]
     out["classes"] = [{**c, "u": "", "locked": num(c.get("price"))} if num(c.get("price")) and not has("class", c.get("id", c["title"])) else c for c in out.get("classes", [])]
     out["fee"] = price(d, "appt", "0")
@@ -139,7 +145,7 @@ class Site(BaseHTTPRequestHandler):
             return self.reply(200, {"inbox": d["inbox"], "regs": regs})
         if self.path == "/api/public":
             c = d["common"]
-            open_ = lambda k: [x for x in c.get(k, []) if not x.get("room")]
+            open_ = lambda k: [x for x in c.get(k, []) if x.get("site", not x.get("room"))]
             busy = [x.get("base", x.get("slot")) for x in d["inbox"] if x["type"] == "appt"]
             def item(x, link=True):
                 p = num(x.get("price"))
