@@ -48,11 +48,12 @@ footer{text-align:center;color:var(--mut);opacity:.7;font-size:12px;padding:4px 
 math{font-size:1.15em;unicode-bidi:isolate}.item,#pv{overflow-x:auto}
 .msg{font-weight:800;text-align:center;border:0}section.msg.ok{background:#157f3d;color:#fff}section.msg.no{background:#c0392b;color:#fff}
 .msg{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:16px;right:16px;z-index:12;animation:fade .5s 1s forwards}@keyframes fade{to{opacity:0}}
+.msg{z-index:20}
 </style>
 </head>
 <body>
-<div id="splash"><svg class="ic" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3 3 9 3 12 0v-5.5M22 9v6"/></svg><h2>همیار من</h2><p>همراه درس، کلاس و کنکور</p><button id="enter">ورود</button><small>طراحی و تولید: دکتر حجت‌الله سعیدی</small></div>
-<header><button id="mb" aria-label="منو">☰</button><h1>همیار من</h1></header>
+<div id="splash"><h2>پنل مدیریت</h2><p>رمز ورود مدیر را بنویسید</p><input id="gate" type="password" aria-label="رمز ورود" style="max-width:280px" dir="ltr"><button id="enter">ورود</button><a href="/" style="color:#fff">ورود به سایت</a></div>
+<header><button id="mb" aria-label="منو">☰</button><h1>پنل مدیریت</h1><a href="/" style="margin-inline-start:auto;border:1px solid var(--ac);border-radius:8px;padding:5px 12px;text-decoration:none;font-weight:700">ورود به سایت</a></header>
 <aside id="menu"></aside>
 <main id="app"></main>
 <footer>طراحی و تولید: دکتر حجت‌الله سعیدی</footer>
@@ -399,7 +400,16 @@ document.addEventListener('change',async e=>{
  const i=e.target;if(i.id!='xl'||!i.files[0])return;
  try{const k=(await readNames(i.files[0])).reduce((p,l)=>p+addMember(l),0);save();render();alertBox(fa(k)+' نام اضافه شد')}catch(x){alertBox('فایل خوانده نشد؛ فایل xlsx یا csv انتخاب کنید')}
 });
-$('#enter').onclick=()=>$('#splash').remove();
+async function login(key){
+ if(!key)return alertBox('رمز را بنویسید');
+ try{const r=await fetch('/api/state',{method:'POST',body:JSON.stringify({key})});if(r.status==403)return alertBox('رمز نادرست است');if(!r.ok&&r.status!=404)return alertBox('ورود ممکن نشد');
+  if(r.ok&&!D.students.length&&!D.classes.length&&!D.quizzes.length&&!D.videos.length)Object.assign(D,(await r.json()).state);
+  D.cfg.key=key;save();try{sessionStorage.tk=key}catch(x){}$('#splash')?.remove();render()}
+ catch(x){alertBox('اتصال به سرور برقرار نشد')}
+}
+$('#enter').onclick=()=>login($('#gate').value.trim());
+$('#gate').onkeydown=e=>{if(e.key=='Enter')login(e.target.value.trim())};
+try{if(sessionStorage.tk)login(sessionStorage.tk)}catch(x){}
 render();
 </script>
 </body>
