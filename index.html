@@ -1,51 +1,60 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>همیار من | همراه درس، کلاس و کنکور</title>
-<meta name="description" content="تحلیل نمرات، کلاس آنلاین، آزمون، فیلم آموزشی، جزوه و مشاوره انتخاب رشته کنکور">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وب‌سایت دکتر سعیدی</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#eef1fc;--card:#fff;--ink:#171c45;--mut:#5a6085;--ac:#3d4fc4;--hi:#c25e00;color-scheme:light}
+<style>*{box-sizing:border-box}:root{--bg:#eef1fc;--card:#fff;--ink:#171c45;--mut:#5a6085;--ac:#3d4fc4;--hi:#c25e00;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#101433;--card:#1a1f47;--ink:#eceeff;--mut:#a7aed6;--ac:#94a2ff;--hi:#ffb04d;color-scheme:dark}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.9 Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
-a{color:var(--ac)}
-nav{display:flex;flex-wrap:wrap;gap:16px;padding:12px 5%;background:var(--card);align-items:center}
-nav b{font-size:22px;margin-inline-end:auto}nav a{text-decoration:none}
-header{position:relative;overflow:hidden;text-align:center;padding:64px 20px;color:#fff;background:linear-gradient(135deg,#1c2066,#4a5bd6 60%,#0f8f93)}
-header h1{font-size:clamp(30px,7vw,54px);margin:0;font-weight:900}
-header i{position:absolute;opacity:.18;font:28px serif;direction:ltr}
-.btn{display:inline-block;background:#fff;color:#1c2066;border-radius:30px;padding:10px 28px;margin:8px;font-weight:700;text-decoration:none}
-section{max-width:960px;margin:auto;padding:36px 20px}h2{margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.card{background:var(--card);border-radius:16px;padding:20px;border-top:4px solid var(--ac)}
-.card h3{margin:0 0 6px}.card p{margin:0;color:var(--mut)}
-footer{text-align:center;color:var(--mut);opacity:.7;padding:24px;font-size:13px}
-</style>
-</head>
+body{margin:0;font:16px/1.9 Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink)}a{color:var(--ac)}
+header{position:relative;overflow:hidden;text-align:center;color:#fff;padding:28px 16px 34px;background:radial-gradient(circle at 80% 0,#0f8f93,transparent 60%),linear-gradient(135deg,#141846,#3b47b8);border-radius:0 0 32px 32px}
+header h1{margin:6px 0;font-size:clamp(23px,6.5vw,42px);font-weight:900}header h1 span{color:#ffc56b}header p{margin:0;opacity:.85}
+header i{position:absolute;opacity:.2;font:22px serif;direction:ltr}
+main{max-width:720px;margin:auto;padding:14px}
+.top{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--card);border:2px solid var(--ac);border-radius:16px;padding:12px;margin-bottom:10px;text-decoration:none;font-weight:900;font-size:19px;color:var(--ink)}
+.card{display:block;width:100%;background:var(--card);border:0;border-right:5px solid var(--ac);border-radius:14px;padding:14px;margin-bottom:10px;color:var(--ink);font:inherit;text-align:right}
+button.card{cursor:pointer;font-weight:700;font-size:18px}button.card small{display:block;font-weight:400;color:var(--mut)}
+input,select,.act{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--mut);background:var(--card);color:var(--ink);margin:4px 0;max-width:100%}
+input,select{width:100%}.act{background:var(--ac);border-color:var(--ac);color:var(--card);cursor:pointer}.seg{display:flex;gap:8px}.seg button{flex:1}.off{background:transparent;color:var(--ac)}
+.it{padding:8px 0;border-bottom:1px solid var(--bg)}#msg{color:var(--hi);font-weight:700}footer{text-align:center;color:var(--mut);padding:20px;font-size:13px}</style></head>
 <body>
-<nav><b>همیار من</b><a href="#services">خدمات</a><a href="#advice">مشاوره</a><a href="#contact">تماس با ما</a><a href="/student"><b style="font-size:16px">ورود دانشجو</b></a></nav>
-<header>
-<i style="top:12%;right:8%">∫ e^(-x²) dx</i><i style="top:70%;right:14%">y'' + y = 0</i><i style="top:18%;left:10%">π</i><i style="top:72%;left:8%">∑ 1/n²</i>
-<h1>همراه درس، کلاس و کنکور</h1>
-<p>کارنامه‌ی تحلیلی، آزمون، کلاس مجازی و انتخاب رشته در یک جا</p>
-<a class="btn" href="student.apk">دریافت برنامه‌ی دانشجو</a>
-</header>
-<section id="services"><h2>خدمات</h2><div class="grid">
-<div class="card"><h3>کارنامه و تحلیل</h3><p>نمرات، نمودار پیشرفت، رتبه و تراز هر دانشجو.</p></div>
-<div class="card"><h3>کلاس آنلاین</h3><p>دسترسی به کلاس‌ها در اسکای‌روم، ادوبی کانکت و سایر سامانه‌ها.</p></div>
-<div class="card"><h3>آزمون آنلاین</h3><p>آزمون چهارگزینه‌ای زمان‌دار.</p></div>
-<div class="card"><h3>فیلم‌های آموزشی</h3><p>فیلم‌های رایگان و ویژه‌ی مشترکین.</p></div>
-<div class="card"><h3>جزوه و منابع</h3><p>جزوه‌های درسی، نمونه سؤال و منابع کنکور.</p></div>
-<div class="card"><h3>انتخاب رشته</h3><p>مشاوره‌ی کنکور سراسری با نوبت قبلی.</p></div>
-</div></section>
-<section id="advice"><h2>نوبت مشاوره و انتخاب رشته</h2><div class="card">
-<p>هر نوبت یک ساعت، با ظرفیت دو نفر.<br>صبح: ۸ تا ۱۳ &nbsp;|&nbsp; عصر: ۱۵:۳۰ تا ۱۹:۳۰<br>برای رزرو از برنامه‌ی دانشجو استفاده کنید.</p></div></section>
-<section id="contact"><h2>تماس با ما</h2><div class="card">
-
-<p>ایمیل: <a href="mailto:aboueshaghi@gmail.com">aboueshaghi@gmail.com</a></p></div></section>
-<footer><a href="/teacher">ورود استاد</a><br>طراحی و ساخت: حجت‌الله سعیدی</footer>
+<header><i style="top:10%;right:6%">∫ f(x) dx</i><i style="bottom:12%;right:12%">y'' + y = 0</i><i style="top:14%;left:9%">π</i><i style="bottom:14%;left:8%">∑ 1/n²</i>
+<h1>به وب‌سایت <span>دکتر سعیدی</span> خوش آمدید</h1><p>کلاس، آزمون، فیلم آموزشی، جزوه، انتخاب رشته و مشاوره</p></header>
+<main>
+<a class="top" href="/student">ورود دانشجو</a>
+<a class="top" href="student.apk"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#10315c"/><path fill="#fff" d="M4 9.500L12 6l8 3.500L12 13zM7 12l5 2.200 5-2.200v4c-2 2-8 2-10 0z"/></svg>دریافت اپلیکیشن اندروید</a>
+<div id="tiles"></div>
+<div class="card" id="reg"><b>مشخصات شما برای ثبت‌نام</b><input id="name" placeholder="نام و نام خانوادگی"><input id="sid" inputmode="numeric" placeholder="موبایل (۰۹...) یا شماره دانشجویی"><input id="pw" type="password" placeholder="رمز (حداقل ۶ نویسه)"><div id="msg" role="alert"></div></div>
+<div class="card">تماس با ما: <a href="mailto:aboueshaghi@gmail.com">aboueshaghi@gmail.com</a></div>
+</main>
+<footer>طراحی توسط دکتر حجت‌الله سعیدی</footer>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),fa=n=>(+n).toLocaleString('fa-IR');
+const url=(u,t)=>/^https?:\/\//i.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:'';
+const digits=t=>t.trim().replace(/[۰-۹]/g,x=>x.charCodeAt(0)-1776).replace(/[٠-٩]/g,x=>x.charCodeAt(0)-1632);
+const api=async(p,b)=>{const r=await fetch('/api/'+p,{method:'POST',body:JSON.stringify(b)}),j=await r.json();if(!r.ok)throw j.error;return j};
+let C={classes:[],quizzes:[],videos:[],notes:[],full:[],fees:[0,0],subs:[0,0,0]},open_='',A='آنلاین',B='رایگان',K='0';
+const list=a=>a.join('')||'<p>هنوز موردی منتشر نشده است.</p>';
+const seg=(n,cur,a)=>`<div class="seg">${a.map(([v,t])=>`<button class="act ${v==cur?'':'off'}" data-set="${n}:${v}">${t}</button>`).join('')}</div>`;
+const buy=(k,r,t)=>`<button class="act" data-buy="${k}:${esc(r)}">${t}</button>`;
+const items=(k,a)=>list(a.filter(x=>(x.price>0||x.vip)==(B=='پولی')).map(x=>`<div class="it"><b>${esc(x.title)}</b> ${esc(x.time)} <div>هزینه: ${x.price?fa(x.price)+' تومان':x.vip?'با اشتراک':'رایگان'}</div>${k=='video'&&!x.price&&!x.vip?url(x.u,'تماشا'):x.vip&&!x.price?'<small>ویژه‌ی مشترکین</small>':buy(k,x.id,x.price?'ثبت‌نام و پرداخت '+fa(x.price)+' تومان':k=='quiz'?'ثبت‌نام و شرکت':'ثبت‌نام')+(x.u?' '+url(x.u,'ورود به کلاس'):'')}</div>`));
+const free=()=>seg('B',B,[['رایگان','رایگان'],['پولی','غیر رایگان']]);
+function slots(){let o='';for(let i=0;i<14;i++){const d=new Date(Date.now()+i*864e5),day=d.toLocaleDateString('fa-IR',{weekday:'long',month:'long',day:'numeric'});for(const x of[8,9,10,11,12,15.5,16.5,17.5,18.5]){const t=new Date(d);t.setHours(Math.floor(x),x%1*60,0,0);const h=v=>fa(Math.floor(v))+':'+(v%1?'۳۰':'۰۰'),s=`${day}، ساعت ${h(x)} تا ${h(x+1)}`;if(t>Date.now()&&!C.full.includes(s))o+=`<option>${s}</option>`}}return o}
+const T={classes:['ثبت‌نام در کلاس‌ها','حضوری و آنلاین',()=>seg('A',A,[['حضوری','کلاس حضوری'],['آنلاین','کلاس آنلاین']])+free()+items('class',C.classes.filter(c=>(c.mode||'آنلاین')==A))],
+quizzes:['آزمون آنلاین','رایگان و غیر رایگان',()=>free()+items('quiz',C.quizzes)],
+videos:['فیلم‌های آموزشی','رایگان و غیر رایگان',()=>free()+items('video',C.videos)+(B=='پولی'?C.subs.map((p,i)=>p?buy('sub',i,'اشتراک '+['یک‌ماهه','سه‌ماهه','یک‌ساله'][i]+' '+fa(p)+' تومان'):'').join(''):'')],
+notes:['جزوه و منابع','درسی و کنکور',()=>list(C.notes.map(n=>`<div class="it">${esc(n.title)} ${url(n.u,'دریافت')}</div>`))],
+advice:['انتخاب رشته و مشاوره','نوبت با پرداخت قبلی',()=>seg('K',K,[['0','انتخاب رشته'],['1','مشاوره']])+(C.fees[K]?`<p>هزینه: ${fa(C.fees[K])} تومان. هر نوبت یک ساعت؛ نوبت فقط پس از پرداخت ثبت می‌شود.</p><select id="slot">${slots()}</select>`+buy('appt',K,'پرداخت و ثبت نوبت'):'<p>نوبت‌دهی این بخش هنوز فعال نشده است.</p>')]};
+function draw(){$('#tiles').innerHTML=Object.entries(T).map(([k,v])=>`<button class="card" data-t="${k}">${v[0]}<small>${v[1]}</small></button>`+(k==open_?`<div class="card">${v[2]()}</div>`:'')).join('')}
+const say=m=>{$('#msg').textContent=m;$('#reg').scrollIntoView({behavior:'smooth',block:'center'})};
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-t]'),s=e.target.closest('[data-set]'),b=e.target.closest('[data-buy]');
+if(t){open_=open_==t.dataset.t?'':t.dataset.t;B='رایگان';return draw()}
+if(s){const[n,v]=s.dataset.set.split(':');if(n=='A')A=v;else if(n=='B')B=v;else K=v;return draw()}
+if(!b)return;const[kind,ref]=b.dataset.buy.split(':'),sid=digits($('#sid').value),pass=digits($('#pw').value),slot=kind=='appt'?$('#slot').value:'';
+if(!sid||!pass)return say('اول نام، شماره و رمز را بنویسید و دوباره دکمه را بزنید.');
+try{const data=await api('register',{sid,pass,name:$('#name').value});let S={};try{S=JSON.parse(localStorage.getItem('hamyar_s'))||{}}catch(x){}
+if(S.sid!==sid)S={res:[],appts:[],start:{}};Object.assign(S,{sid,pass,data});localStorage.setItem('hamyar_s',JSON.stringify(S));sessionStorage.in=1;
+const j=await api('order',{sid,pass,kind,ref,slot});if(j.url)location.href=j.url;else if(kind=='class')say('ثبت‌نام انجام شد.');else location.href='/student'}catch(x){say(typeof x=='string'?x:'اتصال برقرار نشد')}});
+draw();api('public',{}).then(j=>{C=j;draw();if(location.search.includes('done'))say('پرداخت انجام و نوبت ثبت شد.')}).catch(()=>say('اتصال به سرور برقرار نشد'));
+</script>
 </body>
 </html>

@@ -29,8 +29,16 @@ def num(v):
     t = "".join(str(int(c)) for c in str(v or "") if c.isdecimal())
     return int(t or 0)
 
+def find(d, kind, ref):
+    c = d["common"]
+    items = c.get("quizzes", []) if kind == "quiz" else c.get("classes", []) if kind == "class" else c.get("pub", []) + c.get("vip", [])
+    return next((x for x in items if str(x.get("id", x.get("title"))) == str(ref)), None)
+
 def price(d, kind, ref):
     c = d["common"]
+    if kind == "video": return num((find(d, kind, ref) or {}).get("price"))
+    if kind == "appt" and ref == "1": return num((c.get("cfg") or {}).get("fee2"))
+    if kind == "sub": return num((c.get("cfg") or {}).get("p" + ref)) if ref in ("0", "1", "2") else 0
     if kind == "appt": return num((c.get("cfg") or {}).get("fee"))
     items = c.get("quizzes" if kind == "quiz" else "classes", [])
     for i, x in enumerate(items):
@@ -39,12 +47,20 @@ def price(d, kind, ref):
 
 def view(d, sid, data):
     out = {**d["common"], **data}
+    vip = out.pop("vip", [])
+    out.pop("pub", None)
+    days = {"0": 30, "1": 90, "2": 365}
+    if any(p["sid"] == sid and p["kind"] == "sub" and time.time() - p.get("at", 0) < days[p["ref"]] * 86400 for p in d.get("paid", [])):
+        have = {v.get("u") for v in out.get("videos", [])}
+        out["videos"] = out.get("videos", []) + [v for v in vip if v.get("u") not in have]
     paid = d.get("paid", [])
     def has(kind, ref): return any(p["sid"] == sid and p["kind"] == kind and p["ref"] == str(ref) for p in paid)
     out["quizzes"] = [{**q, "q": [], "link": "", "locked": num(q.get("price"))} if num(q.get("price")) and not has("quiz", q["id"]) else q for q in out.get("quizzes", [])]
     out["classes"] = [{**c, "u": "", "locked": num(c.get("price"))} if num(c.get("price")) and not has("class", c.get("id", c["title"])) else c for c in out.get("classes", [])]
     out["fee"] = price(d, "appt", "0")
     out["apptCredit"] = sum(p["sid"] == sid and p["kind"] == "appt" and not p.get("used") for p in paid)
+    have = {v.get("u") for v in out.get("videos", [])}
+    out["videos"] = out.get("videos", []) + [v for v in vip if v.get("u") not in have and has("video", v.get("id", v.get("title")))]
     return out
 
 class Site(BaseHTTPRequestHandler):
@@ -74,10 +90,13 @@ class Site(BaseHTTPRequestHandler):
             d = load()
             o = d.get("orders", {}).pop(form.get("token", [""])[0], None)
             if o and form.get("r") == ["ok"]:
-                d.setdefault("paid", []).append(o)
+                if o.get("slot"):
+                    o["used"] = True
+                    d["inbox"].append({"type": "appt", "name": o["name"], "phone": o["sid"], "base": o["slot"], "slot": o["slot"] + (" - مشاوره" if o["ref"] == "1" else " - انتخاب رشته"), "code": "آنلاین", "id": f"{time.time():.3f}", "sid": o["sid"]})
+                d.setdefault("paid", []).append({**o, "at": time.time()})
                 save(d)
         self.send_response(303)
-        self.send_header("Location", "/student")
+        self.send_header("Location", "/?done=1" if o and o.get("slot") else "/student")
         self.end_headers()
 
     def do_POST(self):
@@ -116,16 +135,41 @@ class Site(BaseHTTPRequestHandler):
                 d["students"][sid] = new
             d["common"] = q["common"]
             save(d)
-            return self.reply(200, {"inbox": d["inbox"]})
+            regs = [{"name": g["data"]["name"], "phone": s, "paid": [f'{p["kind"]}:{p["ref"]} - {p["amount"]}' for p in d.get("paid", []) if p["sid"] == s]} for s, g in d.get("guests", {}).items()]
+            return self.reply(200, {"inbox": d["inbox"], "regs": regs})
+        if self.path == "/api/public":
+            c = d["common"]
+            open_ = lambda k: [x for x in c.get(k, []) if not x.get("room")]
+            busy = [x.get("base", x.get("slot")) for x in d["inbox"] if x["type"] == "appt"]
+            def item(x, link=True):
+                p = num(x.get("price"))
+                return {"id": x.get("id", x.get("title")), "title": x.get("title"), "mode": x.get("mode", ""), "time": x.get("time") or x.get("atText", ""), "price": p, "u": x.get("u", "") if link and not p else ""}
+            return self.reply(200, {
+                "classes": [item(x) for x in open_("classes")],
+                "quizzes": [item(x, False) for x in open_("quizzes")],
+                "videos": [item(x) for x in c.get("pub", [])] + [{**item(x, False), "vip": True} for x in c.get("vip", [])],
+                "notes": open_("notes"), "full": [s for s in set(busy) if busy.count(s) >= 2],
+                "fees": [price(d, "appt", "0"), price(d, "appt", "1")],
+                "subs": [price(d, "sub", r) for r in ("0", "1", "2")]})
         sid = str(q["sid"])
         recent = [t for t in FAILS.get(sid, []) if time.time() - t < 900]
         if len(recent) >= 5: return self.reply(429, {"error": "تلاش زیاد؛ ۱۵ دقیقه بعد"})
-        u = d["students"].get(sid)
+        u = d["students"].get(sid) or d.get("guests", {}).get(sid)
+        if self.path == "/api/register" and not u:
+            name, pw = str(q["name"]).strip()[:60], str(q["pass"])
+            if not (sid.isdigit() and len(sid) == 11 and sid.startswith("09")) or len(pw) < 6 or not name:
+                return self.reply(400, {"error": "نام، موبایل ۱۱ رقمی و رمز حداقل ۶ نویسه لازم است"})
+            if len(d.get("guests", {})) >= 3000: return self.reply(429, {"error": "ظرفیت ثبت‌نام تکمیل است"})
+            salt = os.urandom(16).hex()
+            u = {"salt": salt, "hash": digest(pw, salt), "data": {"app": "hamyar", "sid": sid, "name": name, "rooms": [], "rids": [], "exams": [], "comment": "", "graded": {}}}
+            d.setdefault("guests", {})[sid] = u
+            save(d)
         if not u or not hmac.compare_digest(digest(str(q["pass"]), u["salt"]), u["hash"]):
             FAILS[sid] = recent + [time.time()]
             return self.reply(403, {"error": "شماره دانشجویی یا رمز نادرست است"})
-        if self.path == "/api/login":
-            return self.reply(200, view(d, sid, u["data"]))
+        if self.path in ("/api/login", "/api/register"):
+            data = u["data"] if sid in d["students"] else {**u["data"], "videos": d["common"].get("pub", [])}
+            return self.reply(200, view(d, sid, data))
         if self.path == "/api/password":
             if len(str(q["new"])) < 6: return self.reply(400, {"error": "رمز جدید حداقل ۶ نویسه باشد"})
             u["salt"] = os.urandom(16).hex()
@@ -137,9 +181,19 @@ class Site(BaseHTTPRequestHandler):
             if os.environ.get("PAY_TEST") != "1": return self.reply(503, {"error": "درگاه پرداخت هنوز فعال نشده"})
             kind, ref = str(q["kind"]), str(q["ref"])
             amount = price(d, kind, ref)
+            if not amount and kind in ("class", "quiz", "video") and find(d, kind, ref):
+                d.setdefault("paid", []).append({"sid": sid, "kind": kind, "ref": ref, "amount": 0, "at": time.time()})
+                save(d)
+                return self.reply(200, {"url": ""})
             if not amount: return self.reply(400, {"error": "مبلغی تعریف نشده"})
             token = secrets.token_urlsafe(16)
-            d.setdefault("orders", {})[token] = {"sid": sid, "kind": kind, "ref": ref, "amount": amount}
+            order = {"sid": sid, "kind": kind, "ref": ref, "amount": amount}
+            if kind == "appt" and q.get("slot"):
+                slot = str(q["slot"])[:80]
+                if sum(x["type"] == "appt" and x.get("base", x.get("slot")) == slot for x in d["inbox"]) >= 2:
+                    return self.reply(409, {"error": "ظرفیت این نوبت تکمیل است"})
+                order.update(slot=slot, name=u["data"]["name"])
+            d.setdefault("orders", {})[token] = order
             save(d)
             return self.reply(200, {"url": "/pay?token=" + token})
         if self.path == "/api/send":

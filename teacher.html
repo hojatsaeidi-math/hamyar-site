@@ -205,10 +205,11 @@ async function sync(){
  if(!D.cfg.key)return alertBox('کلید استاد را در تنظیمات وارد کنید');
  const students={};let common={};
  for(const s of D.students){if(!s.sid||students[s.sid])continue;const same=D.students.filter(x=>x.sid==s.sid);let pass=same.map(x=>x.pass).find(x=>x&&x.length>=6);if(!pass)pass=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);same.forEach(x=>x.pass=pass);
-  const {classes,quizzes,notes,...data}=JSON.parse(pack(s));common={classes,quizzes,notes,cfg:{fee:D.cfg.fee}};data.vip=!!s.vip;students[s.sid]={pass,data}}
+  const {classes,quizzes,notes,...data}=JSON.parse(pack(s));data.vip=!!s.vip;students[s.sid]={pass,data}}
+ common={classes:D.classes,quizzes:D.quizzes.map(({res,...q})=>q),notes:D.notes,pub:D.videos.filter(v=>v.free&&v.u&&!v.room),vip:D.videos.filter(v=>!v.free&&v.u&&!v.room),cfg:{fee:D.cfg.fee,fee2:D.cfg.fee2,p0:D.cfg.p0,p1:D.cfg.p1,p2:D.cfg.p2}};
  save();
  try{const r=await fetch(SERVER+'/api/sync',{method:'POST',body:JSON.stringify({key:D.cfg.key,students,common})}),j=await r.json();if(!r.ok)return alertBox(j.error);
-  D.seen??=[];const again=j.inbox.some(x=>x.type=='quiz'&&!D.seen.includes(x.id));for(const x of j.inbox){if(D.seen.includes(x.id))continue;D.seen.push(x.id);
+  D.regs2=j.regs||[];D.seen??=[];const again=j.inbox.some(x=>x.type=='quiz'&&!D.seen.includes(x.id));for(const x of j.inbox){if(D.seen.includes(x.id))continue;D.seen.push(x.id);
    if(x.type=='appt')D.appts.push({name:x.name,phone:x.phone,slot:x.slot,code:x.code});
    const z=x.type=='quiz'&&D.quizzes.find(q=>q.id==x.quiz);if(z)z.res.push({sid:x.sid,name:x.name,ok:x.ok,n:x.n,c:x.c,ans:x.ans,essays:x.essays,pending:x.pending})}
   save();fetch('/api/state',{method:'POST',body:JSON.stringify({key:D.cfg.key,state:D})}).catch(()=>{});if(again)return sync();render();alertBox('همگام‌سازی انجام شد: '+fa(Object.keys(students).length)+' دانشجو')}
@@ -257,14 +258,16 @@ const essayBox=i=>`<textarea name="t${i}" rows="4" placeholder="پاسخ تشر�
 async function collect(z,o){let ok=0,n=0;const c=[],ans=[],essays=[];for(const[i,q]of z.q.entries()){if(q.essay){n+=q.max;c[i]=0;let img='';const f=o['e'+i];if(f&&f.size){try{img=await shrink(f,800,.6)}catch(x){}}essays.push({i,text:o['t'+i]||'',img})}else{n++;ans[i]=o['q'+i]===undefined?null:+o['q'+i];c[i]=o['q'+i]!==undefined&&+o['q'+i]===q.a;ok+=+c[i]}}return{ok,n,c,ans,essays,pending:essays.length>0}}
 function gradeBox(z){return z.res.map((r,k)=>!r.pending?'':box('تصحیح: '+esc(r.name),form('grade',`<input type="hidden" name="k" value="${k}">`+r.essays.map(e=>{const q=z.q[e.i];return q?`<div class="item"><b>${rich(q.t)}</b>${pic(q)}<p style="white-space:pre-wrap">${esc(e.text)||'(بدون متن)'}</p>${e.img?`<img class="qi" src="${esc(e.img)}" alt="پاسخ دانشجو">`:''}<input name="s${e.i}" inputmode="decimal" placeholder="نمره از ${fa(q.max)}"></div>`:''}).join(''),'ثبت تصحیح'))).join('')}
 const sheet=(items,r)=>r.ans?`<details><summary>پاسخنامه</summary>${items.map(([q,i],k)=>`<div class="item">${fa(k+1)}. ${rich(q.t)}<br>${q.essay?'تشریحی (تصحیح توسط استاد)':`پاسخ: ${r.ans[i]==null?'بدون پاسخ':rich(q.o[r.ans[i]])} ${r.ans[i]===q.a?'✅':'❌'}<br>کلید: ${rich(q.o[q.a])}`}</div>`).join('')}</details>`:'';
+const KIND={class:'کلاس',quiz:'آزمون',appt:'مشاوره',sub:'اشتراک فیلم',video:'فیلم'};
 const V={
+web(){return box('ثبت‌نام‌های سایت',(D.regs2||[]).map(r=>`<div class="item">${esc(r.name)} - <bdi>${esc(r.phone)}</bdi><br><small>${r.paid.map(p=>esc(p.replace(/^\w+/,k=>KIND[k]||k))).join('، ')||'بدون پرداخت'}</small></div>`).join('')||'<small>برای دریافت فهرست، همگام‌سازی کنید.</small>')},
 sync(){return box('همگام‌سازی با سرور','<button data-pull>دریافت اطلاعات استاد از سرور (روی دستگاه جدید)</button> <input id="pk" type="password" placeholder="کلید استاد"><button class="p" data-sync>ارسال نمرات و دریافت نتایج و نوبت‌ها</button>')+box('رمز دانشجویان',D.students.filter(s=>s.sid).map(s=>`<div class="item">${esc(s.name)} - ${esc(s.sid)}<br>رمز: <bdi>${esc(s.pass||'بعد از همگام‌سازی ساخته می‌شود')}</bdi></div>`).join('')||'<small>ابتدا برای دانشجویان شماره ثبت کنید.</small>')},
 appts(){return box('نوبت‌های ثبت‌شده',D.appts.length?`<div class="tbl"><table><tr><th>نوبت</th><th>نام</th><th>تماس</th><th>کد پیگیری</th><th>وضعیت</th></tr>${D.appts.map(a=>`<tr><td>${esc(a.slot)}</td><td>${esc(a.name)}</td><td>${esc(a.phone)}</td><td>${esc(a.code)}</td><td>${a.ok?'تأیید':'در انتظار'}</td></tr>`).join('')}</table></div>`+(window.Android?'<button class="p" data-pdfa>خروجی PDF</button>':''):'<small>نوبتی ثبت نشده است.</small>')
  +`<div class="np">${box('ثبت دستی نوبت رسیده با پیامک',form('manual',F('name','نام داوطلب')+F('phone','شماره تماس')+F('code','کد پیگیری')+`<select name="slot">${slotOptions()}</select>`,'افزودن به فهرست'))}</div>`},
 exam(){
  const z=D.quizzes.find(x=>x.id==quiz);
  if(!z)return box('آزمون‌ها',D.quizzes.map(x=>`<div class="item"><button class="p" data-quiz="${x.id}">${esc(x.title)}</button> <small>${fa(x.q.length)} سؤال</small> ${rname(x)} <small>${esc(x.atText||'')}</small> ${link(x.link,'ورود به صفحه آزمون')}</div>`).join('')||'<small>آزمونی ساخته نشده است.</small>')
-  +box('ساخت آزمون',form('quiz',F('title','عنوان آزمون')+F('min','مدت آزمون (دقیقه)','number')+roomSel()+F('link','لینک صفحه آزمون (اختیاری)','url'),'ساخت آزمون'));
+  +box('ساخت آزمون',form('quiz',F('title','عنوان آزمون')+F('min','مدت آزمون (دقیقه)','number')+S('paid',['رایگان','پولی'])+F('price','مبلغ به تومان (فقط برای پولی)')+roomSel()+F('link','لینک صفحه آزمون (اختیاری)','url'),'ساخت آزمون'));
  const back='<button data-go="exam">بازگشت</button><p></p>';
  if(taking)return back+box(esc(z.title),'<b id="clock"></b>'+form('take',F('name','نام آزمون‌دهنده')+z.q.map((q,i)=>`<div class="item"><b>${fa(i+1)}. ${rich(q.t)}</b>${pic(q)}${q.essay?essayBox(i):q.o.map((o,j)=>`<label style="display:block"><input type="radio" name="q${i}" value="${j}" style="width:auto"> ${rich(o)}</label>`).join('')}</div>`).join(''),'پایان و ثبت آزمون'));
  return'<div class="np">'+back+box(esc(z.title),form('time',`<input name="min" type="number" min="0" placeholder="مدت (دقیقه)" value="${esc(z.min)}">`+roomSel(z.room)+whenFields(z)+`<input name="price" inputmode="numeric" placeholder="هزینه آزمون به تومان (خالی = رایگان)" value="${esc(z.price)}">`+pick('fixed',[['','شناور: هر نفر از لحظه ورود، کل زمان'],['1','غیرشناور: زمان از ساعت شروع امتحان']],z.fixed),'ذخیره کلاس و زمان')+(z.q.length?'<button class="p" data-take>شروع آزمون</button> ':'')+link(z.link,'ورود به صفحه آزمون آنلاین'))
@@ -274,7 +277,7 @@ exam(){
   +gradeBox(z)+`<button data-delq="${z.id}">حذف این آزمون</button></div>`+quizReport(z)
 },
 home(){const c=['#0b7a75','#c0455a','#2f66c4','#b56a00','#6a4bb5','#0f8f93'],t=['کلاس‌ها','فیلم‌های آموزشی','کلاس آنلاین','مشاوره و انتخاب رشته','جزوات و منابع کنکور','آزمون آنلاین'];
- return`<div class="hero"><h2>خوش آمدید</h2>امروز از کدام بخش شروع می‌کنید؟</div><div class="grid">${Object.keys(tabs).map((k,i)=>`<button data-go="${k}"><span style="--c:${c[i]}">${icon(icons[k])}</span>${t[i]}</button>`).join('')}</div>`},
+ return`<div class="hero"><h2>خوش آمدید</h2>امروز از کدام بخش شروع می‌کنید؟</div><button class="p" data-sync style="width:100%;margin-bottom:12px">انتشار تغییرات در سایت و دریافت ثبت‌نام‌ها</button><div class="grid">${Object.keys(tabs).map((k,i)=>`<button data-go="${k}"><span style="--c:${c[i]}">${icon(icons[k])}</span>${t[i]}</button>`).join('')}</div>`},
 students(){
  const s=D.students[sel];
  if(s)return`<button data-back>بازگشت</button><p></p>`+box(esc(s.name),form('sid',`<input name="sid" inputmode="numeric" placeholder="شماره دانشجویی" value="${esc(s.sid)}"><input name="pass" placeholder="رمز ورود (حداقل ۶ رقم)" value="${esc(s.pass)}"><label><input type="checkbox" name="vip" style="width:auto" ${s.vip?'checked':''}> مشترک فیلم‌های ویژه</label> `,'ذخیره'))+box('تحلیل نمرات',analysis(s))+smart(s)+(s.comment?`<section class="pr"><h2>نظر معلم</h2>${esc(s.comment)}</section>`:'')
@@ -294,12 +297,12 @@ videos(){
  return`<div class="row"><button data-free="1" class="${free?'p':''}">فیلم‌های رایگان</button><button data-free="" class="${free?'':'p'}">ویژه مشترکین</button></div><p></p>`
  +(free?'':box('خرید اشتراک',['یک‌ماهه','سه‌ماهه','یک‌ساله'].map((n,i)=>`<div class="item row"><b>اشتراک ${n}</b><span>${esc(D.cfg['p'+i]||'قیمت تعیین نشده')}</span>${link(D.cfg.pay,'پرداخت')||'<small>لینک درگاه را در تنظیمات وارد کنید</small>'}</div>`).join('')))
  +box('فیلم‌ها',D.videos.map((v,i)=>v.free==free?`<div class="item"><b>${esc(v.title)}</b> ${rname(v)} ${link(v.u,'تماشا')} ${v.file?`<button data-play="${v.file}">پخش</button>`:''} ${del('videos',i)}<div></div></div>`:'').join('')||'<small>فیلمی اضافه نشده است.</small>')
- +box('افزودن فیلم',form('video',F('title','عنوان')+F('u','لینک (آپارات، یوتیوب و...)','url')+'<small>یا فایل ویدیو از دستگاه</small><input type="file" name="f" accept="video/*">'+S('free',['رایگان','اشتراکی'])+roomSel(),'افزودن فیلم'))
+ +box('افزودن فیلم',form('video',F('title','عنوان')+F('u','لینک (آپارات، یوتیوب و...)','url')+'<small>یا فایل ویدیو از دستگاه</small><input type="file" name="f" accept="video/*">'+S('free',['رایگان','پولی'])+F('price','مبلغ به تومان (فقط برای پولی)')+roomSel(),'افزودن فیلم'))
 },
 classes(){
  return box('کلاس‌ها',D.classes.map((c,i)=>`<div class="item"><b>${esc(c.title)}</b> ${rname(c)} <small>${esc(c.pf)}، ${esc(c.time)}، ${esc(c.price||'رایگان')}</small><br>${link(c.u,'ورود به کلاس')} ${link(c.price&&D.cfg.pay,'پرداخت هزینه')} ${del('classes',i)}</div>`).join('')||'<small>کلاسی تعریف نشده است.</small>')
  +(D.classes.length?box('ثبت‌نام در دوره',form('reg',S('course',D.classes.map(c=>c.title))+F('name','نام')+F('phone','شماره تماس','tel'),'ثبت‌نام'))+box('ثبت‌نام‌ها',D.regs.map((r,i)=>`<div class="item">${esc(r.name)}، ${esc(r.phone)}، ${esc(r.course)} ${del('regs',i)}</div>`).join('')):'')
- +box('تعریف کلاس',form('class',F('title','نام دوره')+S('pf',['اسکای‌روم','ادوبی کانکت','بیگ‌بلوباتن','گوگل میت','سایر'])+F('u','لینک کلاس','url')+F('time','زمان برگزاری')+F('price','هزینه (خالی = رایگان)')+roomSel(),'افزودن کلاس'))
+ +box('تعریف کلاس',form('class',F('title','نام دوره')+S('pf',['اسکای‌روم','ادوبی کانکت','بیگ‌بلوباتن','گوگل میت','سایر'])+F('u','لینک کلاس (برای حضوری خالی)','url')+F('time','زمان برگزاری')+S('mode',['آنلاین','حضوری'])+S('paid',['رایگان','پولی'])+F('price','مبلغ به تومان (فقط برای پولی)')+roomSel(),'افزودن کلاس'))
 },
 advice(){
  return booking()+box('درخواست مشاوره کنکور',form('req',F('name','نام')+F('phone','شماره تماس','tel')+S('g',['ریاضی','تجربی','انسانی','هنر','زبان'])+F('rank','رتبه یا تراز')+'<textarea name="q" placeholder="سؤال شما"></textarea>','ثبت درخواست')+D.reqs.map((r,i)=>`<div class="item">${esc(r.name)}، ${esc(r.phone)}، ${esc(r.g)}، ${esc(r.rank)}<br>${esc(r.q)} ${del('reqs',i)}</div>`).join(''))
@@ -312,14 +315,14 @@ notes(){
 contact(){return box('تماس با ما',`<p>ایمیل: <a href="mailto:aboueshaghi@gmail.com">aboueshaghi@gmail.com</a></p>`)},
 faq(){return box('سؤالات متداول',[['تراز چطور حساب می‌شود؟','۵۰۰۰ به‌اضافه ۱۰۰۰ برابر نمره Z نسبت به همان درس و آزمون.'],['اطلاعات کجا ذخیره می‌شود؟','فقط در مرورگر همین دستگاه. از تنظیمات پشتیبان بگیرید.'],['چطور اشتراک بخرم؟','از بخش فیلم‌ها، ویژه مشترکین.']].map(q=>`<details class="item"><summary>${q[0]}</summary>${q[1]}</details>`).join(''))},
 about(){return box('درباره ما','<p>همیار من، همراه آموزش: کارنامه تحلیلی، فیلم، کلاس آنلاین، مشاوره و جزوه.</p>')},
-settings(){return box('تنظیمات مدیر',form('cfg',[['pay','لینک درگاه پرداخت (https)'],['p0','قیمت یک‌ماهه'],['p1','قیمت سه‌ماهه'],['p2','قیمت یک‌ساله'],['fee','هزینه نوبت مشاوره'],['key','کلید استاد (همان TEACHER_KEY سرور)']].map(([k,p])=>`<input name="${k}" placeholder="${p}" aria-label="${p}" value="${esc(D.cfg[k])}">`).join(''),'ذخیره'))
+settings(){return box('تنظیمات مدیر',form('cfg',[['pay','لینک درگاه پرداخت (https)'],['p0','قیمت یک‌ماهه'],['p1','قیمت سه‌ماهه'],['p2','قیمت یک‌ساله'],['fee','هزینه نوبت انتخاب رشته (تومان)'],['fee2','هزینه نوبت مشاوره (تومان)'],['key','کلید استاد (همان TEACHER_KEY سرور)']].map(([k,p])=>`<input name="${k}" placeholder="${p}" aria-label="${p}" value="${esc(D.cfg[k])}">`).join(''),'ذخیره'))
  +box('پشتیبان‌گیری',`<small>این متن را کپی و نگه دارید؛ برای بازیابی همین‌جا جای‌گذاری کنید.</small>`+form('restore',`<textarea name="j" rows="5" dir="ltr">${esc(JSON.stringify(D))}</textarea>`,'بازیابی'))}
 };
 function render(){
  $('#app').innerHTML=V[tab]();
  $('#tabs').innerHTML=Object.entries({home:'خانه',...tabs}).map(([k,v])=>`<button data-go="${k}" class="${k==tab?'on':''}">${icon(icons[k])}${v}</button>`).join('');
 }
-$('#menu').innerHTML=[['contact','تماس با ما'],['sync','همگام‌سازی و رمزها'],['appts','نوبت‌ها و PDF'],['faq','سؤالات متداول'],['about','درباره ما'],['settings','تنظیمات و پشتیبان'],['home','صفحه اصلی']].map(([k,v])=>`<button data-go="${k}">${v}</button>`).join('');
+$('#menu').innerHTML=[['contact','تماس با ما'],['sync','همگام‌سازی و رمزها'],['web','ثبت‌نام‌های سایت'],['appts','نوبت‌ها و PDF'],['faq','سؤالات متداول'],['about','درباره ما'],['settings','تنظیمات و پشتیبان'],['home','صفحه اصلی']].map(([k,v])=>`<button data-go="${k}">${v}</button>`).join('');
 const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open(KEY,1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>ok(r.result);r.onerror=no});
 const tx=async(m,f)=>{const db=await idb();return new Promise((ok,no)=>{const t=db.transaction('v',m),q=f(t.objectStore('v'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=no})};
 document.addEventListener('click',async e=>{
@@ -358,7 +361,7 @@ document.addEventListener('submit',async e=>{
  if(a=='score'){const v=parseFloat(o.v);if(!o.e.trim()||!(v>=0&&v<=20))return alertBox('نام آزمون و نمره بین ۰ تا ۲۰ را وارد کنید');
   const l=D.students[sel].scores,n={s:o.s.trim(),e:o.e.trim(),v},i=l.findIndex(x=>x.s==n.s&&x.e==n.e);i<0?l.push(n):l[i]=n}
  const z=D.quizzes.find(x=>x.id==quiz);
- if(a=='quiz')D.quizzes.push({id:Date.now(),title:o.title,link:o.link,min:o.min,room:o.room,q:[],res:[]});
+ if(a=='quiz')D.quizzes.push({id:Date.now(),title:o.title,link:o.link,min:o.min,room:o.room,price:o.paid=='پولی'?o.price:'',q:[],res:[]});
  if(a=='question'){const opts=[o.o0,o.o1,o.o2,o.o3].map(x=>x.trim());const essay=o.kind=='essay';if(!essay&&opts.some(x=>!x))return alertBox('هر چهار گزینه را بنویسید');if(essay&&!(+o.max>0))return alertBox('بارم سؤال تشریحی را وارد کنید');let img='';if(o.img&&o.img.size){try{img=await shrink(o.img)}catch(x){return alertBox('تصویر خوانده نشد')}}if(!o.t.trim()&&!img)return alertBox('متن یا تصویر سؤال را وارد کنید');z.q.push({t:o.t,o:opts,a:+o.a,img,essay,max:+o.max})}
  if(a=='take'){clearInterval(timer);const r=await collect(z,o);z.res.push({name:o.name.trim()||'بدون نام',...r});taking=false;save();render();return alertBox('آزمون ثبت شد')}
  if(a=='grade'){const r=z.res[+o.k],sc={};for(const e of r.essays){const q=z.q[e.i];if(!q)continue;const t=digits(o['s'+e.i]).replace(/[٫\/,]/,'.'),v=Number(t);if(t===''||!(v>=0&&v<=q.max))return alertBox('نمره هر سؤال را بین صفر و بارم وارد کنید');sc[e.i]=v}
@@ -366,13 +369,14 @@ document.addEventListener('submit',async e=>{
  if(a=='time'){let at=0,atText='';if(o.d){const t=jalali(+o.y,+o.m,+o.d);if(!t||!o.clock)return alertBox('تاریخ درست و ساعت را وارد کنید');const[H,M]=o.clock.split(':');t.setHours(+H,+M,0,0);at=t.getTime();atText=`${fa(+o.d)} ${MONTHS[o.m-1]} ${fa(+o.y)}، ساعت ${fa(+H)}:${M.replace(/[0-9]/g,n=>fa(+n))}`}if(o.fixed&&(!at||!(+o.min>0)))return alertBox('برای حالت غیرشناور باید تاریخ، ساعت و مدت آزمون وارد شود');Object.assign(z,{price:o.price,fixed:o.fixed,min:o.min,room:o.room,at,atText,when:{d:o.d,m:o.m,y:o.y,clock:o.clock}})}
  if(a=='appt'){if(!url(D.cfg.pay))return alertBox('درگاه پرداخت تنظیم نشده است');if(!paid)return alertBox('ابتدا هزینه را در درگاه پرداخت کنید');if(!o.phone.trim()||!/^[0-9۰-۹]{6,}$/.test((o.code||'').trim()))return alertBox('شماره تماس و کد پیگیری معتبر را وارد کنید');if(!o.slot||D.appts.filter(x=>x.slot==o.slot).length>=2)return alertBox('این نوبت در دسترس نیست');D.appts.push(o);paid=false}
  if(a=='manual'){if(!o.slot||D.appts.filter(x=>x.slot==o.slot).length>=2)return alertBox('ظرفیت این نوبت تکمیل است');D.appts.push(o)}
+ if(a=='class'){o.id=Date.now();if(o.paid!='پولی')o.price=''}
  const rm=D.rooms.find(x=>x.id==room);
  if(a=='room'){const name=o.name.trim();if(D.rooms.some(x=>x.name==name))return alertBox('کلاسی با این نام وجود دارد');D.rooms.push({id:Date.now(),name,cols:['آزمون ۱','آزمون ۲','آزمون ۳']})}
  if(a=='member')o.n.split('\n').forEach(addMember);
  if(a=='sid'){D.students[sel].sid=digits(o.sid);D.students[sel].vip=!!o.vip;D.students[sel].pass=digits(o.pass)}
  if(a=='col'){const c=o.c.trim();if(rm.cols.includes(c))return alertBox('این ستون وجود دارد');rm.cols.push(c)}
  if(a=='comment')D.students[sel].comment=o.c;
- if(a=='video'){const file=o.f;delete o.f;o.free=o.free=='رایگان';if(file&&file.size){o.file=Date.now();try{await tx('readwrite',s=>s.put(file,o.file))}catch(x){return alertBox('ذخیره فایل ممکن نشد؛ لینک وارد کنید')}}D.videos.push(o)}
+ if(a=='video'){const file=o.f;delete o.f;o.free=o.free=='رایگان';o.id=Date.now();if(o.free)o.price='';if(file&&file.size){o.file=Date.now();try{await tx('readwrite',s=>s.put(file,o.file))}catch(x){return alertBox('ذخیره فایل ممکن نشد؛ لینک وارد کنید')}}D.videos.push(o)}
  const k={class:'classes',reg:'regs',req:'reqs',choice:'choices',note:'notes'}[a];if(k)D[k].push(o);
  if(a=='cfg')D.cfg=o;
  if(a=='restore'){try{const j=JSON.parse(o.j);if(!Array.isArray(j.students))throw 0;Object.assign(D,{rooms:[]},j);migrate()}catch(x){return alertBox('متن پشتیبان معتبر نیست')}}
