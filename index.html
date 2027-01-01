@@ -2,6 +2,7 @@
 <html lang="fa" dir="rtl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>وب‌سایت دکتر سعیدی</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2213%22%20fill%3D%22%233b47b8%22/%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M6%2019l18-9%2018%209-18%209zM13%2025l11%205.5L35%2025v8c-5%206-17%206-22%200z%22/%3E%3Cpath%20stroke%3D%22%23ffc56b%22%20stroke-width%3D%223%22%20d%3D%22M40%2020v13%22/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box}:root{--bg:#eef1fc;--card:#fff;--ink:#171c45;--mut:#5a6085;--ac:#3d4fc4;--hi:#c25e00;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#101433;--card:#1a1f47;--ink:#eceeff;--mut:#a7aed6;--ac:#94a2ff;--hi:#ffb04d;color-scheme:dark}}
@@ -15,18 +16,44 @@ main{max-width:720px;margin:auto;padding:14px}
 button.card{cursor:pointer;font-weight:700;font-size:18px}button.card small{display:block;font-weight:400;color:var(--mut)}
 input,select,.act{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--mut);background:var(--card);color:var(--ink);margin:4px 0;max-width:100%}
 input,select{width:100%}.act{background:var(--ac);border-color:var(--ac);color:var(--card);cursor:pointer}.seg{display:flex;gap:8px}.seg button{flex:1}.off{background:transparent;color:var(--ac)}
-.it{padding:8px 0;border-bottom:1px solid var(--bg)}#msg{color:var(--hi);font-weight:700}footer{text-align:center;color:var(--mut);padding:20px;font-size:13px}</style></head>
+.it{padding:8px 0;border-bottom:1px solid var(--bg)}#msg{color:var(--hi);font-weight:700}footer{text-align:center;color:var(--mut);padding:20px;font-size:13px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 5%;background:var(--card);box-shadow:0 4px 18px #0001}
+nav b{margin-inline-end:auto;font-size:18px;font-weight:900}nav a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:700}
+header{border-radius:0;padding:44px 16px 78px}
+.art{display:block;margin:18px auto 0;width:min(320px,90%)}
+main{max-width:1000px}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:-52px;position:relative}
+.top{margin:0;border:0;box-shadow:0 10px 28px #1c206633}
+h2{text-align:center;font-size:25px;font-weight:900;margin:38px 0 4px}h2:after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:var(--hi);margin:6px auto 16px}
+#tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+button.card{text-align:center;border:0;margin:0;border-radius:18px;padding:20px 10px;box-shadow:0 6px 20px #1c206618;font-size:16px;transition:transform .2s}
+button.card:hover{transform:translateY(-4px)}button.card.sel{outline:3px solid var(--ac)}
+.ico{direction:ltr;unicode-bidi:isolate;display:grid;place-items:center;width:58px;height:58px;margin:0 auto 10px;border-radius:18px;background:var(--c);color:#fff;font:700 27px serif}
+.panel{grid-column:1/-1;margin:0;border:0;box-shadow:0 6px 20px #1c206618}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;text-align:center}.steps div{background:var(--card);border-radius:16px;padding:16px}.steps b{display:block;color:var(--hi);font-size:30px}
+#tiles button:last-of-type:nth-of-type(odd){grid-column:1/-1}
+.actions{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin:0}header{padding-bottom:24px}
+.actions .top{font-size:13px;font-weight:700;padding:6px 12px;border-radius:10px;gap:6px;margin:0;box-shadow:0 3px 10px #1c206626;border:1px solid var(--ac)}.actions .top svg{width:20px;height:20px}
+footer{background:#141846;color:#d9dcff;margin-top:30px;padding:28px 16px}footer a{color:#ffc56b}
+</style></head>
 <body>
+<nav><svg width="38" height="38" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#3b47b8"/><path fill="#fff" d="M6 19l18-9 18 9-18 9zM13 25l11 5.5L35 25v8c-5 6-17 6-22 0z"/><path stroke="#ffc56b" stroke-width="3" d="M40 20v13"/></svg><b>دکتر سعیدی</b><a href="#services">خدمات</a><a href="#contact">تماس</a><a href="/student">ورود</a></nav>
 <header><i style="top:10%;right:6%">∫ f(x) dx</i><i style="bottom:12%;right:12%">y'' + y = 0</i><i style="top:14%;left:9%">π</i><i style="bottom:14%;left:8%">∑ 1/n²</i>
-<h1>به وب‌سایت <span>دکتر سعیدی</span> خوش آمدید</h1><p>کلاس، آزمون، فیلم آموزشی، جزوه، انتخاب رشته و مشاوره</p></header>
+<h1>به وب‌سایت <span>دکتر سعیدی</span> خوش آمدید</h1><p>کلاس، آزمون، فیلم آموزشی، جزوه، انتخاب رشته و مشاوره</p><svg class="art" viewBox="0 0 320 120" aria-hidden="true"><path d="M10 105H310M20 112V8" stroke="#fff" opacity=".5"/><path d="M20 104C90 104 110 20 165 20S240 104 305 104" fill="none" stroke="#ffc56b" stroke-width="3"/><path d="M20 90Q70 40 120 70T220 55T305 25" fill="none" stroke="#6ee7e0" stroke-width="3"/><g fill="#fff"><circle cx="120" cy="70" r="5"/><circle cx="220" cy="55" r="5"/><circle cx="305" cy="25" r="5"/></g></svg></header>
 <main>
-<a class="top" href="/student">ورود دانشجو</a>
-<a class="top" href="student.apk"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#10315c"/><path fill="#fff" d="M4 9.500L12 6l8 3.500L12 13zM7 12l5 2.200 5-2.200v4c-2 2-8 2-10 0z"/></svg>دریافت اپلیکیشن اندروید</a>
+<div class="actions"><a class="top" href="/student">ورود دانشجو</a>
+<a class="top" href="student.apk"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#10315c"/><path fill="#fff" d="M4 9.500L12 6l8 3.500L12 13zM7 12l5 2.200 5-2.200v4c-2 2-8 2-10 0z"/></svg>دریافت اپلیکیشن اندروید</a></div>
+<h2 id="services">خدمات آموزشی</h2>
 <div id="tiles"></div>
-<div class="card" id="reg"><b>مشخصات شما برای ثبت‌نام</b><input id="name" placeholder="نام و نام خانوادگی"><input id="sid" inputmode="numeric" placeholder="موبایل (۰۹...) یا شماره دانشجویی"><input id="pw" type="password" placeholder="رمز (حداقل ۶ نویسه)"><div id="msg" role="alert"></div></div>
-<div class="card">تماس با ما: <a href="mailto:aboueshaghi@gmail.com">aboueshaghi@gmail.com</a></div>
+<h2>ثبت‌نام در سه قدم</h2>
+<div class="steps"><div><b>۱</b>دوره یا نوبت را انتخاب کنید</div><div><b>۲</b>نام، موبایل و رمز را بنویسید</div><div><b>۳</b>ثبت‌نام یا پرداخت کنید</div></div>
+<h2>مشخصات ثبت‌نام</h2>
+<div class="card" id="reg"><input id="name" placeholder="نام و نام خانوادگی"><input id="sid" inputmode="numeric" placeholder="موبایل (۰۹...) یا شماره دانشجویی"><input id="pw" type="password" placeholder="رمز (حداقل ۶ نویسه)"><div id="msg" role="alert"></div></div>
+<h2 id="contact">تماس با ما</h2>
+<div class="card" style="text-align:center">ایمیل: <a href="mailto:aboueshaghi@gmail.com">aboueshaghi@gmail.com</a></div>
 </main>
-<footer>طراحی توسط دکتر حجت‌الله سعیدی</footer>
+<footer><b>وب‌سایت دکتر سعیدی</b><br>کلاس، آزمون، فیلم آموزشی، جزوه، انتخاب رشته و مشاوره<br><a href="student.apk">دریافت اپلیکیشن</a><br><br>طراحی توسط دکتر حجت‌الله سعیدی</footer>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),fa=n=>(+n).toLocaleString('fa-IR');
 const url=(u,t)=>/^https?:\/\//i.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:'';
@@ -44,7 +71,7 @@ quizzes:['آزمون آنلاین','رایگان و غیر رایگان',()=>fre
 videos:['فیلم‌های آموزشی','رایگان و غیر رایگان',()=>free()+items('video',C.videos)+(B=='پولی'?C.subs.map((p,i)=>p?buy('sub',i,'اشتراک '+['یک‌ماهه','سه‌ماهه','یک‌ساله'][i]+' '+fa(p)+' تومان'):'').join(''):'')],
 notes:['جزوه و منابع','درسی و کنکور',()=>list(C.notes.map(n=>`<div class="it">${esc(n.title)} ${url(n.u,'دریافت')}</div>`))],
 advice:['انتخاب رشته و مشاوره','نوبت با پرداخت قبلی',()=>seg('K',K,[['0','انتخاب رشته'],['1','مشاوره']])+(C.fees[K]?`<p>هزینه: ${fa(C.fees[K])} تومان. هر نوبت یک ساعت؛ نوبت فقط پس از پرداخت ثبت می‌شود.</p><select id="slot">${slots()}</select>`+buy('appt',K,'پرداخت و ثبت نوبت'):'<p>نوبت‌دهی این بخش هنوز فعال نشده است.</p>')]};
-function draw(){$('#tiles').innerHTML=Object.entries(T).map(([k,v])=>`<button class="card" data-t="${k}">${v[0]}<small>${v[1]}</small></button>`+(k==open_?`<div class="card">${v[2]()}</div>`:'')).join('')}
+function draw(){const I={classes:['∫','#3b47b8'],quizzes:['✓','#0f8f93'],videos:['▶','#c0455a'],notes:['∑','#b56a00'],advice:['π','#6a4bb5']};$('#tiles').innerHTML=Object.entries(T).map(([k,v])=>`<button class="card ${k==open_?'sel':''}" data-t="${k}"><span class="ico" style="--c:${I[k][1]}">${I[k][0]}</span>${v[0]}<small>${v[1]}</small></button>`).join('')+(open_?`<div class="card panel">${T[open_][2]()}</div>`:'')}
 const say=m=>{$('#msg').textContent=m;$('#reg').scrollIntoView({behavior:'smooth',block:'center'})};
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-t]'),s=e.target.closest('[data-set]'),b=e.target.closest('[data-buy]');
 if(t){open_=open_==t.dataset.t?'':t.dataset.t;B='رایگان';return draw()}
